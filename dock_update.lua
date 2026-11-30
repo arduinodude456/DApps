@@ -50,6 +50,9 @@ local INSTALL_NETSURF_WITH_UPDATE = true
 -- public Atom feed for release metadata and raw.githubusercontent.com for the
 -- fixed, local allowlist instead; neither endpoint consumes the REST quota.
 local RELEASE_URL = "https://github.com/" .. REPOSITORY .. "/releases.atom"
+local LOLLIPOP_REPOSITORY = "arduinodude456/lollipop"
+local LOLLIPOP_RELEASE_URL = "https://github.com/" .. LOLLIPOP_REPOSITORY .. "/releases.atom"
+local LOLLIPOP_ASSET = "KoboRoot.tgz"
 local MAX_METADATA_BYTES = 128 * 1024
 -- The current AppDock 9.12.0 package has 97 files. Keep explicit headroom while
 -- preserving a strict upper bound against unexpected release trees.
@@ -64,6 +67,7 @@ local NETSURF_URL = "https://raw.githubusercontent.com/arduinodude456/DApps/main
 local NETSURF_MAX_ARCHIVE_BYTES = 7 * 1024 * 1024
 local DOOM_URL = "https://raw.githubusercontent.com/arduinodude456/DApps/main/doom-kobo.zip"
 local DOOM_MAX_ARCHIVE_BYTES = 24 * 1024 * 1024
+local LOLLIPOP_MAX_ARCHIVE_BYTES = 32 * 1024 * 1024
 -- DApps installed together with every core update (same repository and
 -- validation path as the AppStore).
 local DAPP_ROOT = "https://raw.githubusercontent.com/arduinodude456/DApps/main/"
@@ -530,17 +534,18 @@ local function atomText(entry, tag)
     return trim(xmlUnescape(value))
 end
 
-local function releaseFromAtom(body)
-    if type(body) ~= "string" then return nil, _("The release feed is invalid.") end
+local function releaseFromAtom(body, product)
+    product = product or "AppDock"
+    if type(body) ~= "string" then return nil, _(product .. " release feed is invalid.") end
     local entry = body:match("<entry[^>]*>(.-)</entry>")
-    if not entry then return nil, _("The release feed contains no releases.") end
+    if not entry then return nil, _(product .. " release feed contains no releases.") end
     local tag, selected
     -- The feed is newest-first. Skip prerelease-style tags and select the
     -- first strict numeric version, which is our stable-release equivalent.
     for candidate in entry:gmatch("<id[^>]*>.-/(v?%d[%d%.]*)</id>") do
         if normalizedVersion(candidate) then tag = candidate; break end
     end
-    if not tag then return nil, _("The latest AppDock release is not a stable release.") end
+    if not tag then return nil, _("The latest " .. product .. " release is not a stable release.") end
     local title = atomText(entry, "title")
     local content = atomText(entry, "content")
     content = content:gsub("<br%s*/?>", "\n"):gsub("</p>", "\n\n"):gsub("<li>", "- "):gsub("</li>", "\n")
@@ -548,7 +553,7 @@ local function releaseFromAtom(body)
     return {
         tag = tag,
         version = tag:gsub("^v", ""),
-        name = title ~= "" and title or ("AppDock " .. tag),
+        name = title ~= "" and title or (product .. " " .. tag),
         notes = trim(content) ~= "" and trim(content):sub(1, MAX_RELEASE_NOTES) or _("This release has no notes."),
         published = atomText(entry, "updated"),
         url = (entry:match('<link[^>]-rel="alternate"[^>]-href="([^"]+)"') or ""),
@@ -981,6 +986,51 @@ local function installDoom(progress)
     return true
 end
 
+local function validGzip(content)
+    return type(content) == "string" and content:sub(1, 2) == "\31\139"
+end
+
+local function installLollipop(release, progress)
+    if not release or not release.tag then return nil, _("The latest Lollipop release is unknown.") end
+    local onboard = "/mnt/onboard"
+    local kobo = onboard .. "/.kobo"
+    if lfs.attributes(onboard, "mode") ~= "directory" then
+        return nil, _("The reader's onboard storage is unavailable.")
+    end
+    if lfs.attributes(kobo, "mode") ~= "directory" then
+        local made, mkdir_err = lfs.mkdir(kobo)
+        if not made then return nil, _("Could not create .kobo: ") .. tostring(mkdir_err) end
+    end
+    local target = kobo .. "/" .. LOLLIPOP_ASSET
+    local temporary = target .. ".dockupdate-download"
+    os.remove(temporary)
+    if progress then progress:begin(_("Downloading Lollipop") .. " " .. release.version, 5, "lollipop") end
+    local url = "https://github.com/" .. LOLLIPOP_REPOSITORY .. "/releases/download/"
+        .. release.tag .. "/" .. LOLLIPOP_ASSET
+    local body, download_err = fetchWithRetry(url, LOLLIPOP_MAX_ARCHIVE_BYTES,
+        "application/gzip,application/octet-stream;q=0.9",
+        progress and function(received) progress:bytes(received) end or nil, 90, 2)
+    if not body then return nil, _("Could not download Lollipop: ") .. tostring(download_err) end
+    if not validGzip(body) then return nil, _("The Lollipop release is not a valid gzip archive.") end
+    if progress then progress:set(.75, _("Writing to .kobo")) end
+    local saved, save_err = writeFile(temporary, body)
+    if not saved then return nil, _("Could not save the Lollipop archive: ") .. tostring(save_err) end
+    local moved, move_err = os.rename(temporary, target)
+    if not moved then
+        os.remove(temporary)
+        return nil, _("Could not place KoboRoot.tgz in .kobo: ") .. tostring(move_err)
+    end
+    if progress then progress:set(1, _("Ready to install")); progress:finish() end
+    return target
+end
+
+local function rebootDevice()
+    if type(Device.reboot) ~= "function" then return nil, _("This Kobo device does not expose a reboot function.") end
+    local ok, err = pcall(Device.reboot, Device)
+    if not ok then return nil, tostring(err) end
+    return true
+end
+
 -- ---------------------------------------------------------------------------
 -- Companion DApps (Gallery, DChat)
 -- ---------------------------------------------------------------------------
@@ -1101,7 +1151,7 @@ end
 
 local function stateFor(instance)
     if instance.dock_update then return instance.dock_update end
-    instance.dock_update = { release = nil, files = nil, error = nil, checked = false, updating = false, progress = nil }
+    instance.dock_update = { release = nil, lollipop_release = nil, files = nil, error = nil, checked = false, updating = false, progress = nil }
     return instance.dock_update
 end
 
@@ -1145,7 +1195,9 @@ local function checkForRelease(instance, context)
         return
     end
     local release, parse_err = releaseFromAtom(body)
-    state.release, state.error, state.checked = release, parse_err, true
+    local lollipop_body = fetch(LOLLIPOP_RELEASE_URL, MAX_METADATA_BYTES, "application/atom+xml,text/xml;q=0.9")
+    local lollipop_release = lollipop_body and releaseFromAtom(lollipop_body, "Lollipop") or nil
+    state.release, state.lollipop_release, state.error, state.checked = release, lollipop_release, parse_err, true
     requestRebuild(context)
 end
 
@@ -1267,6 +1319,40 @@ local function confirmNetsurfInstall(instance, context)
                 showMessage(_("NetSurf was extracted to /mnt/onboard/.adds/netsurf. Close and reopen the AppDock browser to launch it."))
             else
                 state.error = _("NetSurf installation failed: ") .. tostring(install_err)
+                showMessage(state.error)
+            end
+            requestRebuild(context)
+        end,
+    }
+    UIManager:show(dialog)
+end
+
+local function confirmLollipopInstall(instance, context)
+    local state = stateFor(instance)
+    local release = state.lollipop_release
+    if not release then
+        showMessage(_("Check for updates first to find the latest Lollipop release."))
+        return
+    end
+    local dialog
+    dialog = ConfirmBox:new{
+        text = _("Install Lollipop ") .. release.version .. " to /mnt/onboard/.kobo/KoboRoot.tgz now?\n\n"
+            .. _("The official release KoboRoot.tgz will be downloaded over HTTPS and placed atomically. The Kobo device will reboot immediately afterwards so the update can be applied."),
+        ok_text = _("Install and reboot"),
+        ok_callback = function()
+            closePopup(dialog)
+            local target, install_err = withProgress(state, context, 5, function(progress)
+                return installLollipop(release, progress)
+            end)
+            if not target then
+                state.error = _("Lollipop installation failed: ") .. tostring(install_err)
+                showMessage(state.error)
+                requestRebuild(context)
+                return
+            end
+            local rebooted, reboot_err = rebootDevice()
+            if not rebooted then
+                state.error = _("Lollipop was placed in .kobo, but the device could not reboot: ") .. tostring(reboot_err)
                 showMessage(state.error)
             end
             requestRebuild(context)
@@ -1507,7 +1593,7 @@ function Action:onTapDockUpdateAction()
 end
 
 local PHASE_TITLES = {
-    core = _("AppDock core"), dapps = _("DApps"), netsurf = _("NetSurf"), doom = _("Doom"),
+    core = _("AppDock core"), dapps = _("DApps"), netsurf = _("NetSurf"), doom = _("Doom"), lollipop = _("Lollipop"),
 }
 
 local function buildPane(instance, context)
@@ -1557,6 +1643,8 @@ local function buildPane(instance, context)
         and netsurf_version_relation >= 0 and not doomInstalled()
     local offer_netsurf = relation ~= 1 and not offer_dapps and netsurf_version_relation ~= nil
         and netsurf_version_relation >= 0 and doomInstalled() and not netsurfInstalled()
+    local offer_lollipop = state.checked and state.lollipop_release ~= nil
+        and relation ~= 1 and not offer_dapps and not offer_doom and not offer_netsurf
 
     local status
     if state.updating then status = _("Installing — please keep the reader awake.")
@@ -1650,6 +1738,7 @@ local function buildPane(instance, context)
         { title = COMPANION_DAPPS[1].title, installed = companionInstalled(context, COMPANION_DAPPS[1]) },
         { title = COMPANION_DAPPS[2].title, installed = companionInstalled(context, COMPANION_DAPPS[2]) },
         { title = "NetSurf", installed = netsurfInstalled() },
+        { title = "Lollipop", installed = false },
     }
     local row_h = px(21)
     local extras_caption = text(_("INSTALLED ALONGSIDE APPDOCK"), "smallinfofont", px(8), pal.muted, true, inner_w - px(24))
@@ -1739,7 +1828,7 @@ local function buildPane(instance, context)
 
     -- Buttons ---------------------------------------------------------------
     local third = math.floor((inner_w - 2 * gap) / 3)
-    local primary_ready = relation == 1 or offer_dapps or offer_doom or offer_netsurf
+    local primary_ready = relation == 1 or offer_dapps or offer_doom or offer_netsurf or offer_lollipop
     local install_title, install_subtitle, install_callback
     if relation == 1 then
         install_title, install_subtitle = _("Install update"), _("AppDock ") .. latest
@@ -1755,6 +1844,9 @@ local function buildPane(instance, context)
     elseif offer_netsurf then
         install_title, install_subtitle = _("Install NetSurf"), _("Retry NetSurf setup")
         install_callback = function() confirmNetsurfInstall(instance, context) end
+    elseif offer_lollipop then
+        install_title, install_subtitle = _("Install Lollipop"), _("Lollipop ") .. state.lollipop_release.version
+        install_callback = function() confirmLollipopInstall(instance, context) end
     else
         install_title, install_subtitle = _("Up to date"), _("Nothing to install")
         install_callback = function() confirmInstall(instance, context) end
@@ -1780,7 +1872,7 @@ end
 
 return {
     id = "dock_update",
-    version = "2.3.0",
+    version = "2.4.0",
     title = "DockUpdate",
     subtitle = "AppDock release updates",
     symbol = "U",
