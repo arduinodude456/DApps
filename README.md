@@ -60,6 +60,14 @@ return {
 
 Die `id` darf nur Buchstaben, Ziffern, `_` und `-` enthalten. Sie muss im gesamten AppDock-Katalog eindeutig sein. DApps müssen ihren gesamten sichtbaren Inhalt innerhalb von `context.dimen` aufbauen, damit sie mit Open Apps und Splitscreen funktionieren.
 
+### Wichtig: AppDock 10 führt den Antivirusdienst DGuard ein. Um eine App sicher erscheinen zu lassen, ist es empfehlenswert, im Manifest eine Checksumme und die AppDock-Signatur(sobald öffentlich) einzubauen:
+```
+...
+sum = "md5",
+signature = "ad_?????????????",
+...
+```
+
 ## Store-Widgets
 
 Store-Widgets sind kleine, passive Homescreen-Karten. Sie werden mit dem vierten Manifestfeld `widget` gekennzeichnet und nach der Installation automatisch auf dem Homescreen aktiviert. Unter **Manage apps and widgets → Store widgets** können sie ausgeblendet werden. Der Widget-Vertrag erhält eine lokale `context.dimen`-Geometrie und muss ein KOReader-Widget zurückgeben; Netzwerkzugriffe, Hintergrundprozesse und aktive Inhalte gehören nicht in ein Widget. AppDock baut sichtbare Widgets bei Bedarf neu auf und aktualisiert sie E-Ink-gerecht im Drei-Minuten-Takt.
