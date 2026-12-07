@@ -46,4 +46,4 @@ InkBlog/inkblog.lua | 1.6.0 | notes
 gallery.lua | 1.0.0 | gallery
 dlib.lua | 1.1.0 | document
 publicd.lua | 1.1.0 | dchat
-appduino_ide.lua | 1.4.0 | code
+appduino_ide.lua | 1.5.0 | code
