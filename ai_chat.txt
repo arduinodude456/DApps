@@ -1,0 +1,12 @@
+AI Chat Agent ist ein Chat-Client für Groq oder ein lokales Modell. Nachrichten werden erst übertragen, wenn du auf „Send“ tippst.
+
+Wähle mit der Schaltfläche „Groq“ beziehungsweise „Local“ den Anbieter. Unter „Settings“ gibst du den Groq-API-Schlüssel oder den Endpunkt des lokalen Modells ein. Über „Models“ kannst du ein lokales GGUF-Modell auswählen und herunterladen.
+
+Der Chatverlauf erscheint im Fenster. „System prompt“ ändert die Vorgabe an den Assistenten; „Clear chat“ löscht den lokal gespeicherten Verlauf.
+
+- Verwendet bei Groq die Chat-Completions-API; dafür ist ein Groq-API-Schlüssel erforderlich.
+- Unterstützt lokale OpenAI-kompatible Endpunkte; HTTP ist nur für lokale oder private Adressen zugelassen, HTTPS ebenfalls.
+- Kann drei GGUF-Modelle von Hugging Face herunterladen: SmolLM2 360M, Qwen2.5 0.5B und Qwen2.5 1.5B.
+- Für lokale Inferenz lädt die App bei Bedarf zusätzlich eine ARM64-SmolLM-Laufzeit herunter.
+- Einstellungen und Chatverlauf werden lokal gespeichert; angezeigt werden bis zu sechs letzte Nachrichten.
+- Nachrichten sind auf 4000 Zeichen begrenzt; der Verlauf wird auf höchstens 20 Einträge beschränkt.

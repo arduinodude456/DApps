@@ -1,0 +1,12 @@
+BookTranslator erstellt eine übersetzte Kopie des aktuell in KOReader geöffneten Buchs. Unterstützt werden TXT, HTML, XHTML und FB2. Die Quelldatei bleibt unverändert; die Kopie wird im selben Verzeichnis mit Sprachcode und „translated“ im Dateinamen gespeichert. Dateien über 3 MiB werden abgewiesen.
+
+Tippen Sie auf den Übersetzungsanbieter, um zwischen DeepL API Free und LibreTranslate zu wechseln. Über die Karten lassen sich Ziel- und Quellsprache sowie der Dienstschlüssel oder die LibreTranslate-Adresse bearbeiten. Vor dem Senden des Buchtexts an den ausgewählten Dienst zeigt die App eine Bestätigung mit Datei, Anbieter, Zielsprache und Endpunkt.
+
+Die Bedienoberfläche hat einen weißen Hintergrund und sechs antippbare, hellgraue Karten mit dunkelgrauer Umrandung und abgerundeten Ecken. Der Statusbereich zeigt, ob die Übersetzung gespeichert wurde oder weshalb sie abgebrochen ist.
+
+- Anbieter: DeepL API Free oder LibreTranslate
+- Ziel- und Quellsprache als Sprachcode; als Quellsprache ist „auto“ möglich
+- Übersetzung von Text in TXT-Dateien und zwischen Markup-Tags in HTML, XHTML und FB2
+- Inhalte in style-, script-, code- und pre-Abschnitten werden nicht übersetzt
+- Längere Textabschnitte werden vor der Übertragung in Teile zerlegt
+- Übersetzte Kopie wird neben der Quelldatei gespeichert

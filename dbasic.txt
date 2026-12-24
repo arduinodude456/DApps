@@ -1,0 +1,11 @@
+DBASIC ist ein lokaler, kleiner BASIC-Interpreter mit einer Zeichenfläche. Beim Öffnen steht ein Beispielprogramm bereit; über „Run“ wird das aktuelle Programm ausgeführt. Die Textausgabe und die gezeichneten Elemente erscheinen direkt im AppDock-Fenster.
+
+Mit „Edit“ lässt sich das Programm in einem Eingabefeld bearbeiten und speichern. BASIC-Zeilen benötigen eindeutige Zeilennummern. „Touch demo“ lädt ein Beispiel, das auf Berührungen der Zeichenfläche reagiert.
+
+- Unterstützt PRINT, LET, IF … THEN, GOTO, FOR … NEXT, REM, END und STOP.
+- Rechenoperationen umfassen Addition, Subtraktion, Multiplikation, Division und Potenzen sowie Vergleiche.
+- Verfügbare Funktionen sind RND, ABS, INT, MIN und MAX.
+- Grafikbefehle: CLS, COLOR, PSET, LINE und RECT auf einer logischen Fläche von 160 × 100 Punkten.
+- Grafiken verwenden drei Stufen: Schwarz, Dunkelgrau und Grau.
+- ON TOUCH GOTO kann Berührungen auswerten; TOUCHX, TOUCHY und TOUCH liefern die Position beziehungsweise ein Berührungskennzeichen.
+- Das Programm darf höchstens 500 Zeilen und 20.000 Zeichen im Editor umfassen; die Ausführung ist auf 10.000 Schritte begrenzt.

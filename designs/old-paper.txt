@@ -1,0 +1,12 @@
+Old Paper ist ein AppDock-Design mit warmen, papierartigen Farbtönen. Es legt Farben und Formen für die Darstellung der AppDock-Oberfläche fest.
+
+Wende das Design in AppDock an, um die enthaltenen Farben sowie den abgerundeten Button-Stil und die abgerundete Logoform zu verwenden.
+
+- Akzentfarbe: #8B5E34
+- Hintergrundfarbe: #F2E5C8
+- Buttonfarbe: #D8BE8D
+- Textfarbe: #2C2118
+- Dropdownfarbe: #E7D4A9
+- Button-Stil: abgerundet
+- Logoform: abgerundet
+- Hintergrundbild: designs/wallpapers/old-paper.jpg

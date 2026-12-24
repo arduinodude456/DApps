@@ -1,0 +1,14 @@
+Gallery zeigt lokale Bilder aus dem internen Speicher des Geräts. Die App durchsucht /mnt/onboard und ordnet Fotos nach Datum; Ordner mit Bildern erscheinen als Alben.
+
+Tippen Sie auf ein Bild, um es bildschirmfüllend anzusehen. Wischen Sie nach links oder rechts, um zwischen Bildern zu wechseln; ein Tippen in die Mitte blendet die Leisten ein oder aus. Über die Navigation wechseln Sie zwischen Photos, Albums und Search.
+
+Die Galerie kann Bilder suchen, auswählen und nach einer Bestätigung löschen. Sie verwendet keine Netzwerkverbindung.
+
+- Durchsucht interne Speicherung einschließlich Unterordnern; versteckte Ordner sind standardmäßig ausgeblendet und können im Menü eingeblendet werden.
+- Erkennt JPG, JPEG, PNG, GIF, WebP, BMP, TIF, TIFF und SVG.
+- Zeigt Fotos nach Änderungsdatum gruppiert und standardmäßig mit den neuesten zuerst; Sortierrichtung ist umstellbar.
+- Alben entsprechen Ordnern mit Bildern und zeigen ein Titelbild sowie die Fotoanzahl.
+- Suche nach Dateiname oder Pfad; Listen lassen sich seitenweise durchblättern.
+- Mehrfachauswahl und Löschen nach Bestätigung; Löschvorgänge sind auf /mnt/onboard beschränkt.
+- Bilddetails umfassen Speicherort, Dateigröße und Änderungszeit.
+- Vom Dateimanager übergebene unterstützte Bilddateien öffnen direkt in der Vollbildansicht.

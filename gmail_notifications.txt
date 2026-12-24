@@ -1,0 +1,11 @@
+Gmail Notifications prüft ein lokales Gmail-Adapterprogramm und übernimmt neue Nachrichten in die AppDock-Benachrichtigungen. Die Verbindung wird manuell über HTTPS hergestellt; Gmail-Zugangsdaten und Mailinhalte bleiben auf dem Computer des Adapters.
+
+Trage Adapteradresse und Pairing-Token ein und starte eine Prüfung mit „Check Gmail“. Beim ersten erfolgreichen Abruf werden vorhandene Nachrichten-IDs nur als stiller Ausgangsstand gespeichert. Spätere Prüfungen melden ausschließlich neue IDs. Die Verbindung benötigt einen erreichbaren lokalen Adapter und optional ein lokales CA-Zertifikat.
+
+- Manuelle HTTPS-Abfrage eines lokalen Adapters
+- Eingabe und Speichern von Adapteradresse und Pairing-Token
+- Optionaler Pfad zu einem vertrauenswürdigen CA-Zertifikat
+- Erster Abruf als stille Ausgangsbasis
+- Erkennen neuer Nachrichten-IDs
+- Eintragen neuer Nachrichten in AppDock Notifications
+- Löschen der lokalen Adapterdaten und gespeicherten IDs

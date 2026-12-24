@@ -1,0 +1,10 @@
+Focus Timer zeigt eine einstellbare Dauer für eine Fokussitzung an. Zu Beginn sind 25 Minuten ausgewählt; die Anzeige verwendet das Format MM:00.
+
+Mit „− 5 min“ und „+ 5 min“ lässt sich die Dauer in Fünf-Minuten-Schritten ändern. Sie kann zwischen 5 und 120 Minuten liegen.
+
+„Start“ und „Pause“ schalten den Sitzungsstatus um und ändern die Statusanzeige. Im Code ist kein Ablauf oder Herunterzählen der Zeit implementiert.
+
+- Weißer Hintergrund mit schwarzer Überschrift und schwarzer, fett gesetzter Zeitanzeige
+- Statusmeldung in Dunkelgrau
+- Graue Schaltflächen mit abgerundeten Ecken und weißer, fetter Beschriftung
+- Schaltflächen für Daueränderung sowie zum Umschalten zwischen Start und Pause

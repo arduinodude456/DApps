@@ -1,0 +1,10 @@
+Reading Stats zeigt den Fortschritt im aktuell geöffneten Dokument direkt im AppDock an. Die Anzeige verwendet lokale Dokumentdaten und greift weder auf einen Leseverlauf noch auf Netzwerkzugriff zurück.
+
+Ist kein Dokument geöffnet oder sind keine passenden Dokumentdaten vorhanden, fordert das Widget dazu auf, ein Buch zu öffnen. Andernfalls zeigt es den Dokumentnamen sowie verfügbare Seiteninformationen an.
+
+- Ermittelt den Titel aus Dateiname oder Dokumenttitel und zeigt nur den letzten Pfadbestandteil an.
+- Liest die aktuelle Seite und Seitenzahl über Dokumentmethoden oder entsprechende Felder aus.
+- Zeigt bei vorhandener Seitenzahl Seite, Gesamtseiten und den gerundeten Prozentfortschritt an.
+- Zeigt bei fehlender Seitenzahl die aktuelle Seite oder einen Hinweis auf nicht verfügbare Seiteninformationen.
+- Begrenzt die berechnete Fortschrittsanzeige auf 0 bis 100 Prozent.
+- Passt Abstände und Schriftgrößen an die Bildschirmgröße an.

@@ -1,0 +1,10 @@
+Diese App bietet fünf Brettspiele: Schach, Vier gewinnt, Reversi, Dame und Tic-Tac-Toe. Wähle im Startmenü ein Spiel und spiele durch Tippen auf das Brett. Bei Schach und Dame wird zuerst eine eigene Figur und danach ein zulässiges Zielfeld gewählt; bei Reversi, Vier gewinnt und Tic-Tac-Toe genügt ein Tipp auf das Zielfeld.
+
+Als Gegner ist standardmäßig der Computer eingestellt. Über „Opponent“ lässt sich zwischen Computer und einem zweiten menschlichen Spieler wechseln. „New“ startet die aktuelle Partie neu, „Menu“ führt zur Spielauswahl zurück. Das Startmenü bietet die Hintergründe Sunset, Mountains und Night Sky.
+
+- Auswahl von fünf Brettspielen
+- Computergegner oder zweiter menschlicher Spieler
+- Neues Spiel über „New“
+- Rückkehr zur Spielauswahl über „Menu“
+- Drei wechselbare Hintergründe
+- Tippen zur Figuren- und Zielfeld-Auswahl

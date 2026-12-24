@@ -1,0 +1,14 @@
+MarkUP ist ein lokaler Editor für Markdown-Dateien. Dateien lassen sich über AppDock Files öffnen; neue Dokumente können direkt im Editor angelegt werden.
+
+Bearbeitet wird mit einer eingeblendeten AppDock-Tastatur oder durch Antippen einer Stelle im Text, um den Cursor zu positionieren. Formatier-Schaltflächen fügen gängige Markdown-Muster ein. Eine Vorschau zeigt die unterstützte Formatierung an.
+
+Speichern erfolgt lokal über „Save“ oder „Save as“. Für einen neuen Speicherpfad wird ein absoluter Pfad eingegeben. Nicht gespeicherte Änderungen müssen vor dem Schließen verworfen oder gespeichert werden.
+
+- Öffnet Dateien mit den Endungen .md, .markdown, .mdown und .mkdn.
+- Erstellt neue Markdown-Dokumente und unterstützt Speichern sowie „Save as“.
+- Schreibt Dateien atomar über eine temporäre Datei und Umbenennung.
+- Begrenzung für Öffnen und Speichern: 512 KiB; die Vorschau wird bei 256 KiB gekürzt.
+- Tastatur mit Buchstaben, Umschaltung auf Großbuchstaben, Leerzeichen, Zeilenumbruch, Löschen und Cursorsteuerung.
+- Formatier-Schaltflächen für Überschrift, Fett, Liste, Zitat, Code und Link.
+- Vorschau unterstützt Überschriften, Absätze, Listen, Zitate, Codeblöcke, Tabellen und grundlegende Inline-Formatierung.
+- Speichernamen müssen absolute Pfade ohne übergeordnete Verzeichnisbestandteile sein.

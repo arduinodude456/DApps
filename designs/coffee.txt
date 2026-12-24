@@ -1,0 +1,12 @@
+Coffee ist ein AppDock-Design mit einer warmen Farbpalette aus Braun- und Cremetönen. Es legt Farben für Hintergrund, Text, Hervorhebung, Schaltflächen und Dropdowns fest.
+
+Im AppDock werden außerdem der 3D-Schaltflächenstil, eine kreisförmige Logoform und ein Hintergrundbild verwendet.
+
+- Hervorhebungsfarbe: #D5A46C
+- Hintergrundfarbe: #2B1C17
+- Schaltflächenfarbe: #6B432A
+- Textfarbe: #FFF3DE
+- Dropdown-Farbe: #3C261F
+- Schaltflächenstil: 3d
+- Logoform: Kreis
+- Hintergrundbild: designs/wallpapers/coffee.jpg

@@ -1,0 +1,9 @@
+Unit Converter zeigt kurze Umrechnungsbeispiele für alltägliche Einheiten. Die angezeigten Werte sind fest im Programm hinterlegt; eigene Zahlen oder Einheiten lassen sich nicht eingeben.
+
+Tippe auf „Next conversion“, um das nächste Beispiel aufzurufen. Nach dem vierten Beispiel beginnt die Folge wieder von vorn.
+
+- Kilometer in Meilen: 1 km = 0.621 mi
+- Kilogramm in Pfund: 1 kg = 2.205 lb
+- Celsius in Fahrenheit: 20 °C = 68 °F
+- Liter in Flüssigunzen: 1 L = 33.814 fl oz
+- Funktioniert offline; die Beispiele sind im Quellcode festgelegt

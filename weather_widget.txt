@@ -1,0 +1,11 @@
+Das Widget zeigt aktuelle Wetterdaten von Open-Meteo für einen im Quellcode festgelegten Ort. Standardmäßig ist dies Berlin; Name und Koordinaten lassen sich vor der Installation im Quellcode ändern.
+
+Beim Erstellen des Widgets werden die Daten bei Bedarf über HTTPS abgerufen. Temperatur, Wetterzustand, Windgeschwindigkeit, Luftfeuchtigkeit sowie Tag oder Nacht erscheinen in einer monochromen Textansicht. Eine Bedienung im Widget ist nicht vorgesehen.
+
+Erfolgreiche Daten werden in der Widget-Instanz bis zu 180 Sekunden zwischengespeichert. Schlägt eine spätere Aktualisierung fehl, zeigt das Widget die letzte erfolgreiche Aktualisierung weiter an.
+
+- Temperatur in °C mit einer Nachkommastelle
+- Wetterzustand, Windgeschwindigkeit in km/h und Luftfeuchtigkeit in Prozent
+- Anzeige von Tag oder Nacht sowie Ort und Abrufstatus
+- Überschriften in Dunkelgrau, Messwerte in Schwarz
+- Für den Datenabruf sind HTTPS-, Socket-, JSON- und URL-Unterstützung erforderlich

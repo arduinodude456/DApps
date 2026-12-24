@@ -1,0 +1,13 @@
+DPdf dient zum Öffnen und Anzeigen lokaler PDF-Dateien in AppDock. Die PDF-Darstellung übernimmt KOReaders DocumentRegistry; DPdf verarbeitet PDF-Dateien nicht selbst.
+
+Tippen Sie auf „Open“ und geben Sie den absoluten Pfad zu einer PDF-Datei ein. Alternativ kann eine Datei über die Dateischnittstelle von AppDock geöffnet werden. Zulässig sind lokale Pfade, die mit „/“ beginnen und auf „.pdf“ enden.
+
+Nach dem Öffnen wird die aktuelle Seite im verfügbaren Anzeigebereich eingepasst. Mit „Previous“ und „Next“ wechseln Sie zwischen den Seiten; die Anzeige zeigt den aktuellen Seitenstand.
+
+- Öffnet ausschließlich lokale PDF-Dateien mit absolutem Pfad.
+- Nutzt KOReaders DocumentRegistry zum Öffnen und Rendern.
+- Zeigt den Dateinamen sowie aktuelle Seite und Gesamtseitenzahl an.
+- Die Seite wird proportional in den verfügbaren Anzeigebereich eingepasst und zentriert.
+- Seitennavigation über „Previous“ und „Next“; die Navigation endet an der ersten beziehungsweise letzten Seite.
+- Unterstützt Dokumente mit 1 bis 5000 Seiten.
+- Lädt keine Dokumente herunter, lädt keine Dokumentdaten hoch und verändert die PDF-Dateien nicht.

@@ -1,0 +1,12 @@
+TIC-80 startet die mitgelieferte TIC-80-Laufzeit und zeigt die ausgewählte Cartridge in einer AppDock-Ansicht. Die DApp startet den Prozess lokal und verbindet sich über VNC mit der dargestellten Spielfläche.
+
+Vor dem Start müssen die Dateien aus tic80.zip installiert sein. Die DApp kann lokale .tic-Cartridges auflisten und zusätzlich den öffentlichen TIC-80-Katalog über das Netzwerk durchsuchen und Cartridges herunterladen. Tippen auf das Bild und die Steuerflächen senden Eingaben an die laufende Cartridge.
+
+- Starten und Beenden der TIC-80-Laufzeit
+- Auswahl und Start lokaler .tic-Cartridges
+- Durchsuchen und Herunterladen von Cartridges über tic80.com
+- Lokale VNC-Anzeige der Cartridge
+- Touch- bzw. Mauszeiger auf der Spielfläche
+- Steuerkreuz sowie A-, B-, X- und Y-Tasten
+- Esc für das TIC-80-Menü und Enter für Start
+- Quit-Schaltfläche zum Beenden

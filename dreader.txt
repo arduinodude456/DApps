@@ -1,0 +1,12 @@
+DReader ist ein Lesemodul mit eigener Lua-Lese- und Bildverarbeitung. Es öffnet EPUB-, FB2-, HTML/XHTML-, Markdown- und TXT-Dateien sowie PNG-, JPEG-, GIF- und BMP-Bilder. CBZ-Archive werden als Bildsammlungen angezeigt. Die Oberfläche verwendet AppDock-Farben; ohne vorgegebene Palette sind Hintergrund und Text weiß beziehungsweise schwarz, Flächen hellgrau und Akzentfarben dunkelgrau. Sie umfasst Kopfzeile, Buchkarten, gezeichnete Symbole, umrandete Schaltflächen, Zierteiler und optional eine Statusleiste mit Uhr und Akkuanzeige.
+
+Bei Texten setzt DReader Formatierungen und Absätze in Seiten um. EPUB-Inhaltsverzeichnisse und Überschriften können als Sprungziele dienen; Lesefortschritt, Lesezeichen und Einstellungen werden in der Bibliotheksdatei gespeichert. Bilder und Comics lassen sich mit Seiten- oder Breitenanpassung anzeigen; außerdem sind Randbeschnitt und Scrollen vorgesehen. Für Text sind Schriftgröße, Schriftfamilie, Ränder, Zeilenabstand, Ausrichtung und Seitenhintergrund als Einstellungen vorhanden.
+
+- Textformate: EPUB, FB2, HTML, XHTML, Markdown und TXT
+- Bildformate: PNG, JPEG einschließlich progressiver JPEGs, GIF und BMP; außerdem CBZ-Archive
+- Bildansicht mit Anpassung an Seitenbreite oder Seite, Randbeschnitt und Scrollen
+- Textdarstellung mit Serif-, Sans-Serif- oder Monospace-Schrift sowie einstellbarer Größe und Zeilenabstand
+- Bibliotheksansicht mit Sortierung nach Titel, zuletzt gelesen oder Fortschritt
+- Speichert Lesefortschritt, Lesezeichen und Einstellungen lokal
+- Bilddateien werden in der aktuellen, natürlich sortierten Dateireihenfolge als Seitenfolge zusammengefasst
+- Seitenhintergrund folgt standardmäßig dem AppDock-Hintergrund; bei dunklem Hintergrund wird weißer, bei hellem schwarzer Text verwendet.

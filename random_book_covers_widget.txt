@@ -1,0 +1,12 @@
+Das Widget zeigt bis zu drei zufällig ausgewählte Bücher aus dem lokalen Leseverlauf mit ihren verfügbaren Buchcovern. Es nutzt vorhandene Verlaufseinträge und Coverdaten; Netzwerkzugriff oder generierte Cover werden nicht verwendet.
+
+Die Einträge erscheinen als nebeneinanderliegende Karten mit Cover und Titel. Fehlt ein lokales Cover, zeigt die Karte den Hinweis „No local cover“.
+
+Ohne passende Verlaufseinträge fordert das Widget dazu auf, lokale Bücher zu öffnen, damit ein Leseverlauf entsteht.
+
+- Berücksichtigt eindeutige, nicht ausgeblendete Dateieinträge aus dem Leseverlauf.
+- Wählt zufällig höchstens drei Bücher aus bis zu 24 Verlaufseinträgen aus.
+- Verwendet den Verlaufstitel oder, falls keiner vorhanden ist, den Dateinamen.
+- Zeigt vorhandene Cover über die lokale Buchinformationsfunktion an.
+- Kennzeichnet Bücher ohne verfügbares Cover mit „No local cover“.
+- Passt Karten- und Covermaße an die Widgetgröße und Bildschirm-Skalierung an.

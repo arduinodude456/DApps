@@ -1,0 +1,12 @@
+Calc ist ein wissenschaftlicher Taschenrechner mit Funktionsplotter für Funktionen einer Variablen. Der Ausdruck wird im oberen Bereich angezeigt; darunter erscheint das Ergebnis. Zum Bearbeiten tippen Sie auf „Expr“, geben einen Ausdruck ein und wählen „Use“. Mit „=“ wird der aktuelle Ausdruck berechnet.
+
+Für den Plot können Sie x als Variable verwenden, zum Beispiel sin(x). „Range“ öffnet die Eingabe für minimale und maximale x-Werte; „Plot“ aktualisiert die Darstellung. Die Tasten sin(, cos(, sqrt(, pi und x fügen die jeweilige Zeichenfolge an den aktuellen Ausdruck an.
+
+Die Auswertung unterstützt die Grundrechenarten, Klammern, Potenzen, Konstanten und eine festgelegte Auswahl mathematischer Funktionen. Frühere Berechnungen lassen sich über „History“ aufrufen.
+
+- Ausdrücke mit Addition, Subtraktion, Multiplikation, Division und Potenzen
+- Funktionen: sin, cos, tan, asin, acos, atan, sqrt, abs, exp, ln, log, floor und ceil
+- Konstanten pi und e sowie die Plotvariable x
+- Funktionsplot mit Raster und Achsen für einen einstellbaren x-Bereich
+- Verlauf mit bis zu 12 Berechnungen; ein ausgewählter Verlaufseintrag wird wieder als Ausdruck eingesetzt
+- Eingabeprüfung mit Meldungen unter anderem bei ungültigen Ausdrücken und Division durch null

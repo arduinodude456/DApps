@@ -1,0 +1,12 @@
+Forest ist ein Farbschema für AppDock. Es definiert Farben für Hintergrund, Text, Schaltflächen und Dropdowns.
+
+Das Design verwendet abgerundete Schaltflächen und eine abgerundete Logoform. Als Hintergrundbild ist „designs/wallpapers/forest.jpg“ eingetragen.
+
+- Hintergrundfarbe: #122219
+- Textfarbe: #EFF8E9
+- Hervorhebungsfarbe: #A5D6A7
+- Schaltflächenfarbe: #2D6745
+- Dropdownfarbe: #183125
+- Schaltflächenstil: abgerundet
+- Logoform: abgerundet
+- Hintergrundbild: designs/wallpapers/forest.jpg

@@ -1,0 +1,9 @@
+Lesezeit zeigt die bisher erfasste Lesezeit in Minuten an. Der Zähler startet bei 0 und wird beim Aufbau der AppDock-Ansicht dargestellt.
+
+Tippe auf „+10 Minuten“, um zehn Minuten hinzuzurechnen. „−10“ zieht zehn Minuten ab; der Wert sinkt dabei nicht unter 0. Änderungen werden in der Ansicht angezeigt.
+
+- Anzeige mit Überschrift, Minutenwert und erläuternden Texten
+- Schaltfläche „+10 Minuten“ erhöht den Zähler in Zehn-Minuten-Schritten
+- Schaltfläche „−10“ verringert den Zähler um zehn Minuten
+- Der angezeigte Zähler ist auf den Bereich von 0 bis 10.000 begrenzt
+- Heller Hintergrund mit dunkler grüner Schrift und grünen Akzenten

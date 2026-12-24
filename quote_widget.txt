@@ -1,0 +1,9 @@
+Das Homescreen-Widget zeigt einen von drei fest im Code hinterlegten englischen Zitaten samt Urheber „AppDock“. Es gibt keine Bedienelemente.
+
+Bei der Anzeige wird ein Zitat zufällig ausgewählt. Der gespeicherte Eintrag wechselt nach 180 Sekunden; eine direkte Wiederholung desselben Zitats wird dabei vermieden.
+
+- Kopfzeile: „Quote of the moment“, fett und dunkelgrau
+- Zitattext: fett und schwarz, in englischen Anführungszeichen
+- Urheberzeile: dunkelgrau und mit Gedankenstrich eingeleitet
+- Schriftgrößen 11 und 18 sowie Abstände werden an die Bildschirmgröße angepasst
+- Das Zitat wird innerhalb der Widget-Breite mit seitlichem Abstand dargestellt

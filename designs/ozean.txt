@@ -1,0 +1,12 @@
+Das Design „Ozean“ legt Farben und Formen für die AppDock-Oberfläche fest. Es verwendet einen dunkelblauen Hintergrund und helle, kontrastierende Text- und Akzentfarben.
+
+Die Schaltflächen sind im 3D-Stil definiert. Logos erscheinen kreisförmig; als Hintergrundbild ist designs/wallpapers/ozean.jpg eingetragen.
+
+- Akzentfarbe: #62C6E8
+- Hintergrundfarbe: #082B3A
+- Schaltflächenfarbe: #155C77
+- Textfarbe: #E9FBFF
+- Dropdown-Farbe: #0D3D51
+- Schaltflächenstil: 3d
+- Log form: Kreis
+- Hintergrundbild: designs/wallpapers/ozean.jpg

@@ -1,0 +1,13 @@
+AppDock Guide ist eine lokale, interaktive Einführung in AppDock. Sie erklärt die wichtigsten Bereiche und Abläufe, ohne AppDock-Einstellungen zu ändern.
+
+Wähle ein Kapitel aus der Übersicht und gehe die Schritte einzeln durch. Mit „Weiter“ und „Zurück“ wechselst du innerhalb des Kapitels; „Erledigt“ markiert das Thema als verstanden. Der Fortschritt bleibt in der DApp-Sitzung.
+
+Die Anleitung lässt sich durchsuchen und zwischen Deutsch und Englisch umschalten. Sie behandelt den AppDock-Start, das Kontrollzentrum, Apps und Widgets, den AppStore, DApps im Splitscreen sowie Datenschutz und Sicherheit.
+
+- Sechs Kapitel mit jeweils drei Erklärungsschritten
+- Suche filtert Kapitel anhand von Suchbegriffen und Titeln
+- Deutsch und Englisch als umschaltbare Sprachen
+- Kapitel einzeln als erledigt markieren
+- Übersicht zeigt den Erledigt-Zähler
+- Schrittweise Navigation mit Zurück und Weiter
+- Pane-Größen werden für die Darstellung berücksichtigt

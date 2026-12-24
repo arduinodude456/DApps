@@ -1,0 +1,11 @@
+2048 ist ein lokales Zahlenpuzzlespiel auf einem 4×4-Spielfeld. Verschiebe die Kacheln in vier Richtungen und kombiniere gleiche Werte, um die Kachel 2048 zu erreichen. Nach dem Erreichen von 2048 kann die Partie weiterlaufen.
+
+Steuere das Spielfeld über Wischgesten oder die Richtungsschaltflächen. Die aktuelle Punktzahl wird angezeigt; bei einem Spielende startet „New game“ eine neue Partie. Farben und Kacheln verwenden die AppDock-Palette, sofern sie verfügbar ist.
+
+- 4×4-Spielfeld mit zufälligen Kacheln
+- Kacheln nach links, rechts, oben und unten verschieben
+- Kombination gleicher Zahlen und Punktestand
+- Wischgesten zur Steuerung
+- Richtungsschaltflächen als alternative Eingabe
+- Anzeige von Sieg- und Spielende-Status
+- „New game“ zum Zurücksetzen der Partie

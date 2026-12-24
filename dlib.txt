@@ -1,0 +1,12 @@
+DLib durchsucht Open Library und Archive.org nach Büchern. Die Startansicht bietet eine Suche nach Titel, Autor oder Thema sowie Kategorien wie Fiction, Sci-Fi, Geschichte und Wissenschaft. Die Quelle und der Filter „Free only“ lassen sich dort umschalten; Suchergebnisse werden seitenweise angezeigt.
+
+Ein Titel öffnet eine Detailansicht mit Autor, Erscheinungsjahr, Beschreibung und verfügbaren Dateiformaten. Frei herunterladbare Dateien können geladen und anschließend direkt im Reader geöffnet werden. Nicht herunterladbare, nur ausleihbare Titel werden entsprechend angezeigt.
+
+Downloads und bis zu 24 zuletzt geladene Bücher werden in einer Liste geführt. Ein Tippen auf einen Listeneintrag öffnet das Buch, Gedrückthalten entfernt den Eintrag, nicht aber die Datei. Wenn das Gerät einen WLAN-Schalter hat und WLAN ausgeschaltet ist, wartet DLib auf eine Verbindung.
+
+- Suche und Kategoriebrowsen über Open Library oder Archive.org; Ergebnisse mit Seitenwechsel.
+- Download unterstützter öffentlicher EPUB-, PDF-, MOBI-, AZW3-, FB2-, DJVU-, CBZ- und TXT-Dateien.
+- Speicherung unter /mnt/onboard/Books; falls dieser Ordner nicht verfügbar ist, wird ein anderer Speicherort verwendet.
+- Buchcover werden von den jeweiligen Diensten geladen und lokal zwischengespeichert.
+- Die letzten Downloads werden gespeichert; fehlende Dateien sind in der Liste gekennzeichnet.
+- Die Oberfläche verwendet die AppDock-Palette: Hintergrund standardmäßig weiß, Flächen hellgrau und Grau, Primärfarbe dunkelgrau; Beschriftungen passen sich den Palettenfarben an. Schaltflächen haben abgerundete Ecken mit einem Radius von etwa 22 % ihrer Höhe, Ergebnis- und Verlaufskarten einen Radius von 6 skalierten Pixeln.
