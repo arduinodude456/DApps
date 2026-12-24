@@ -1,0 +1,12 @@
+WidgetGenerator dient zum Erstellen und Verwalten eigener AppDock-Widgets für den Homescreen. Ein Widget kann einen Titel, eigenen Text sowie wahlweise die lokale Uhrzeit, das lokale Datum und den verfügbaren Akkustand anzeigen.
+
+Über „Create widget“ wird ein neues Widget angelegt. Titel und Text lassen sich in Eingabedialogen bearbeiten; die Systemangaben werden per Tippen ein- oder ausgeschaltet. Eine Vorschau zeigt Titel und ausgewählte Inhalte. Mit „Save“ wird das Widget gespeichert, mit „Back“ werden die Änderungen verworfen.
+
+In der Liste können vorhandene Widgets geöffnet und bearbeitet werden. Dort und in der Bearbeitungsansicht lässt sich ihre Anzeige auf dem Homescreen ein- oder ausschalten. Gespeicherte Widgets können nach einer Bestätigung gelöscht werden. Bei mehreren Widgets gibt es eine seitenweise Navigation.
+
+- Titel: maximal 36 Zeichen; leerer Titel wird durch „Custom widget“ ersetzt
+- Eigener Text: optional, maximal 180 Zeichen
+- Optionale Angaben: lokale Uhrzeit, lokales Datum und verfügbare Gerätekapazität
+- Widget-Liste zeigt, ob ein Widget angezeigt oder ausgeblendet ist
+- Oberfläche mit weißem Hintergrund; Aktionsflächen sind hellgrau, primäre Flächen grau; abgerundete Ecken
+- Vorschau mit hellgrauem Hintergrund, schwarzem Text, 1-Pixel-Rahmen und 6-Pixel-Rundung

@@ -1,0 +1,14 @@
+DockUpdate prüft auf neue stabile AppDock-Versionen und zeigt Versionsstand sowie Veröffentlichungshinweise an. Ein Update wird erst nach ausdrücklicher Bestätigung installiert.
+
+Zum Prüfen „Check updates“ wählen. Über „Release Notes“ lassen sich die vollständigen Hinweise öffnen; „Install update“ startet den bestätigten Vorgang mit Fortschrittsanzeige. Nach einem Core-Update muss KOReader neu gestartet werden, damit die neuen Plugin-Dateien geladen werden.
+
+Der Eintrag bietet außerdem Installationsaktionen für begleitende DApps und optionale Pakete. Die Beta-Installation ist passwortgeschützt und startet nach erfolgreicher Installation einen Neustart.
+
+- Prüft AppDock-Veröffentlichungen über den GitHub-Atom-Feed und vergleicht Versionsnummern.
+- Lädt AppDock-Dateien über HTTPS anhand einer festgelegten Dateiliste; prüft Lua-Syntax, Bilddateien und Datenformate.
+- Stellt Dateien zunächst in einem Staging-Ordner bereit und tauscht das Plugin erst nach Bestätigung aus; die vorherige Version bleibt als Backup erhalten.
+- Installiert Gallery und DChat bei Bedarf automatisch oder über eine bestätigte Aktion.
+- Kann NetSurf nach AppDock 8.5.2 oder neuer und Doom nach AppDock 8.5.3 oder neuer separat installieren; vorhandene Installationen werden nicht überschrieben.
+- Kann ein erkanntes Lollipop-KoboRoot.tgz nach Bestätigung in .kobo ablegen und anschließend einen Neustart auslösen.
+- Die Beta-Aktion verlangt ein Passwort, installiert den docklauncher-Ordner nach .adds/docklauncher und startet den Reader neu.
+- Zeigt während Downloads und Installationsschritten einen Live-Fortschrittsbalken an.

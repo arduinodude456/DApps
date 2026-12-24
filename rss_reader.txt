@@ -1,0 +1,11 @@
+RSS Reader liest lokale RSS-2.0- und Atom-Feeds als Text. Feeds werden ausdrücklich über HTTPS hinzugefügt; entfernte Inhalte werden nicht als Markup ausgeführt und Artikeladressen nicht automatisch geöffnet.
+
+Füge eine HTTPS-Adresse hinzu, aktualisiere einen Feed und öffne anschließend die Artikelliste. Die App speichert Feeds und Artikel lokal, zeigt pro Seite bis zu sechs Einträge und teilt längere Artikel auf mehrere Seiten auf.
+
+- RSS-2.0- und Atom-Parser
+- Ausschließliche HTTPS-Feed-Adressen
+- Lokales Speichern von Feeds und Artikeln
+- Seitenweise Artikelliste mit „Earlier“ und „Later“
+- Artikelansicht mit Datum und Zusammenfassung
+- Blättern in längeren Texten mit „Previous“ und „Next“
+- Entfernen eines Feeds samt lokalem Artikelcache

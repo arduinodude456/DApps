@@ -1,0 +1,14 @@
+Snake ist ein Offline-Spiel nach dem klassischen Schlangenprinzip. Auf einem Raster von 20 × 14 Feldern steuerst du die Schlange zum Futter und versuchst, nicht gegen den Spielfeldrand oder den eigenen Körper zu stoßen.
+
+Starte mit Play oder gib eine Richtung vor. Die Richtungstasten auf dem Bildschirm, Wischgesten und – sofern vom Gerät bereitgestellt – die Richtungstasten steuern die Schlange. Play pausiert oder setzt das Spiel fort; Restart beginnt eine neue Runde.
+
+Mit jedem gefressenen Futter wächst die Schlange und der Punktestand steigt. Das Spiel endet bei einer Kollision; wer das gesamte Raster füllt, gewinnt. Das Spiel pausiert außerdem, wenn die AppDock-Ansicht verlassen oder geschlossen wird.
+
+- Offline-Spiel ohne Netzwerkzugriff im Spielcode.
+- Spielfeld mit 20 Spalten und 14 Zeilen.
+- Steuerung über Bildschirmtasten und Wischgesten; Gerätetasten werden genutzt, sofern entsprechende Eingabegruppen vorhanden sind.
+- Play startet, pausiert oder setzt das Spiel fort; Restart setzt es zurück.
+- Die Schlange wird mit jedem gefressenen Futter länger und der Punktestand erhöht sich.
+- Das Bewegungstempo steigt mit dem Punktestand und erreicht mindestens 0,075 Sekunden pro Schritt.
+- Kollisionen mit dem Rand oder dem eigenen Körper beenden die Runde; ein vollständig gefülltes Spielfeld gilt als Sieg.
+- Spielfeldaktualisierungen verwenden den schnellen Refresh-Modus; die Darstellung nutzt Schwarz, Weiß und Dunkelgrau.

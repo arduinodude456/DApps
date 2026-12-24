@@ -1,0 +1,11 @@
+GeoDash startet das mitgelieferte Geometry-Rush-Spiel und zeigt das Bild über eine lokale Verbindung in einer AppDock-Ansicht. Das Spiel läuft als zusätzlicher Prozess; die DApp verbindet sich über den lokalen VNC-Port 5963.
+
+Tippe auf die Spielfläche, um im Spiel zu springen oder Menüs zu bedienen. Zusätzliche Steuerflächen können das Spiel neu starten, pausieren und verlassen. Das benötigte Programm muss zuvor aus geodash.zip installiert sein.
+
+- Lokale VNC-Anzeige über 127.0.0.1:5963
+- Starten und Beenden des Geometry-Rush-Prozesses
+- Tippen auf die Spielfläche für Sprung- und Menü-Klicks
+- Schaltfläche zum Neustarten der Partie
+- Schaltfläche zum Pausieren
+- Schaltfläche zum Beenden der Spielansicht
+- Überwachung der lokalen Verbindung und Prozessleistung

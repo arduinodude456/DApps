@@ -1,0 +1,11 @@
+Quote Card ist eine kleine, offline angezeigte Lesekarte. Sie präsentiert ein Zitat von George R. R. Martin mit Namensangabe.
+
+Die Karte wird beim Aufbau des AppDock-Bereichs gezeichnet. Eine Bedienung oder Eingabe ist im Quellcode nicht vorgesehen.
+
+Der Hintergrund ist weiß; darauf liegt ein hellgraues, dunkelgrau umrandetes Feld mit abgerundeten Ecken. Das Zitat erscheint schwarz und fett, die Namensangabe dunkelgrau.
+
+- Zeigt das Zitat „A reader lives a thousand lives before he dies.“
+- Nennt George R. R. Martin als Urheber des Zitats.
+- Passt Abmessungen und Abstände anhand der Bildschirmgröße an.
+- Verwendet ein hellgraues Kartenfeld mit dunkelgrauem Rand und abgerundeten Ecken.
+- Stellt das Zitat fett und die Namensangabe in kleinerer Schrift dar.

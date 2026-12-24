@@ -1,0 +1,11 @@
+Midless startet das mitgelieferte Midless-Spiel und zeigt dessen Bild über eine lokale Verbindung direkt in einer AppDock-Ansicht. Das Spiel läuft als zusätzlicher Prozess; die AppDock-DApp verbindet sich ausschließlich über den lokalen VNC-Port 5964.
+
+Die Spielfläche lässt sich antippen und ziehen. Die gezeichneten Steuerflächen senden gehaltene Tasten für Bewegung, Blickrichtung, Springen, Brechen und das Platzieren bzw. Wechseln von Blöcken. Das benötigte Programm muss zuvor aus midless-kobo.zip in das Kobo-System entpackt sein.
+
+- Lokale VNC-Anzeige über 127.0.0.1:5964
+- Starten und Beenden des Midless-Prozesses
+- Linkes Steuerkreuz für W/A/S/D-Bewegung
+- Mittlere Schaltflächen für Springen, Platzieren und Blockwechsel
+- Rechtes Steuerkreuz für die Blickrichtung
+- Ziehen auf dem Bild für die Blicksteuerung
+- Sicherheits-Timer gibt gehaltene Tasten automatisch frei

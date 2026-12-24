@@ -1,0 +1,14 @@
+AppDuino IDE dient zum Erstellen und Bearbeiten von Arduino-Sketches für ESP32 direkt auf dem AppDock-Gerät. Projekte können aus mehreren C- und C++-Dateien bestehen; vorhandene .ino-Dateien lassen sich aus AppDock Files importieren.
+
+Wählen Sie im Code-Bereich ein Projekt und eine Datei aus oder erstellen Sie einen Sketch. Der Editor bietet eine Bildschirmtastatur, Syntaxhervorhebung, Rückgängig/Wiederholen, Suchen und Zeilennavigation. Über Verify wird kompiliert, über Upload kompiliert und per WLAN auf das ausgewählte ESP32-Gerät übertragen.
+
+Vor der Nutzung müssen arduino-cli und die ESP32-Werkzeuge im Setup installiert sowie WLAN-Daten eingetragen werden. Für die erste WLAN-Verbindung wird der bereitgestellte Start-Sketch einmalig am Computer per USB auf den ESP32 geladen. Danach übernimmt die AppDock-App Uploads und serielle Kommunikation über WLAN.
+
+- Sketches und Dateien anlegen, bearbeiten, speichern, importieren und löschen
+- C/C++-Editor mit Syntaxhervorhebung, Bildschirmtastatur, Suchen, Zeilennavigation und Undo/Redo
+- ESP32-Boards auswählen oder eine benutzerdefinierte FQBN eingeben
+- Sketches mit arduino-cli kompilieren und Build-Ausgaben anzeigen
+- Firmware über ArduinoOTA per WLAN übertragen; OTA-Unterstützung wird beim Build ergänzt
+- ESP32-Geräte per UDP-Suche finden oder ihre IP-Adresse manuell eingeben
+- Seriellen Monitor über WLAN nutzen, Text senden und Ausgaben anzeigen
+- Bibliotheken suchen, installieren, aktualisieren, entfernen oder aus einer Git-URL laden; zusätzlich KI-Chat mit optionalem API-Schlüssel

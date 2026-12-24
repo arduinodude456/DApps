@@ -1,0 +1,12 @@
+Diese Referenz-DApp demonstriert die lokale Benachrichtigungsfunktion von AppDock. Beim Öffnen versucht sie automatisch, eine Statusmeldung zu senden.
+
+Über „Send status message“ lässt sich eine weitere Meldung auslösen. Die Anzeige informiert, ob die Meldung gespeichert wurde oder ob AppDock 2.1.0 benötigt wird.
+
+Den gespeicherten Eintrag können Sie in den Quick Settings ansehen.
+
+- Sendet Statusmeldungen über die lokale Benachrichtigungsfunktion von AppDock.
+- Erstellt beim Öffnen automatisch einen ersten Sendeversuch.
+- Der Schaltflächentipp löst einen weiteren Sendeversuch aus.
+- Jede Meldung enthält eine fortlaufende Testnummer.
+- Zeigt an, ob die Meldung gespeichert wurde oder nicht.
+- Benötigt für das Senden die Funktion context.notify; fehlt sie, wird auf AppDock 2.1.0 hingewiesen.

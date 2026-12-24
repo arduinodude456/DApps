@@ -1,0 +1,14 @@
+Minecraft 3D ist eine offline spielbare Voxel-Sandbox für AppDock. Erkunde eine blockartige Welt, baue Blöcke ab und platziere sie wieder. Neue Welten lassen sich mit eigenem oder zufälligem Seed sowie im Survival- oder Kreativmodus anlegen.
+
+Steuere die Figur über das Steuerkreuz und die Sprungtaste oder direkt auf der Spielfläche. Ziehen verändert den Blick; Tippen und Gedrückthalten interagieren mit dem anvisierten Block. Über die Aktionsschaltfläche wechselst du, ob Tippen abbaut oder platziert.
+
+Die Weltansicht zeigt Hotbar, Status und die letzte Aktion. Im Inventar kannst du Gegenstände ansehen und sortieren; der Handwerksbildschirm zeigt Rezepte und benötigte Zutaten. Gespeicherte Welten lassen sich aus der Weltenliste auswählen.
+
+- Prozedural erzeugte, seed-basierte Landschaft mit Biomen, Bäumen, Dörfern, Flüssen, Küsten und Erzadern.
+- Zwölf Landschaftsbiome sowie Nether-Dimension mit aktivierbarem Portal aus Obsidian und Feuerzeug.
+- Survival mit Gesundheit, Hunger, Nahrung und Schwierigkeitsstufen; Kreativmodus mit unbegrenzten Blöcken.
+- Inventar mit 36 Plätzen, davon 9 Hotbar-Plätze, Stapelgröße bis 64 und Cursor-Stapel zum Verschieben.
+- Handwerk mit 17 Rezepten, darunter Bretter, Fackeln, Ofen, Glas, Brot und Obsidian.
+- Tiere und Zombies, Tag-Nacht-Wechsel sowie Lichtquellen durch Fackeln und Glowstone.
+- Voxel-Darstellung mit prozeduralen Blocktexturen; Farbmodus nutzt eine Palette aus Schwarz, Rot, Grün, Blau, Cyan, Magenta, Gelb und Weiß.
+- Lokale Weltenliste mit bis zu 32 Spielständen und sechs Einträgen pro Seite.

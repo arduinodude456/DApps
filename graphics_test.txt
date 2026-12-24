@@ -1,0 +1,10 @@
+Graphics Test zeigt eine einfache Fläche zum Ausprobieren von Grafikdarstellung und Aktualisierung. Beim Öffnen erscheint die Schaltfläche „Grafik testen“.
+
+Tippen Sie auf die Schaltfläche, um 50 zufällig platzierte Rechteckumrisse zeichnen zu lassen. Anschließend erscheinen eine Benachrichtigung und die Meldung „Fertig“.
+
+- Zeichnet pro Tastendruck 50 Rechtecke mit zufälligen Positionen und Größen.
+- Verwendet abwechselnd Rot, Grün und Blau; auf Geräten ohne Farbanzeige werden Farben in Graustufen umgesetzt.
+- Die Rechtecke sind Umrisse, keine gefüllten Flächen.
+- Die Eckenradien der Rechtecke betragen je nach Auswahl 0, 20 oder 90 Pixel.
+- Fordert während des Zeichnens schnelle Aktualisierungen für einen Bereich von 1000 × 1000 Pixeln an.
+- Zeigt danach die Benachrichtigung „Grafikerfolg “ und die Meldung „Fertig“ an.

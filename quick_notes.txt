@@ -1,0 +1,9 @@
+Quick Notes zeigt eine kleine Notizfläche im AppDock. Die Notizen bleiben laut Anzeige in der aktuellen AppDock-Sitzung.
+
+Tippe auf „Add note“, um einen Eintrag hinzuzufügen. Dabei wird automatisch ein nummerierter Platzhalter wie „Note 1“ angelegt.
+
+- Zeigt einen Hinweis an, wenn noch keine Notizen vorhanden sind.
+- Fügt per Tipp auf die Schaltfläche einen nummerierten Eintrag hinzu.
+- Listet Notizen mit fortlaufender Nummerierung auf.
+- Aktualisiert die Anzeige nach dem Hinzufügen.
+- Verwendet einen weißen Hintergrund und schwarzen Text.

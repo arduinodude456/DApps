@@ -1,0 +1,12 @@
+Dex Document öffnet lokale .docx-Dateien und zeigt den lesbaren Text aus dem Dokumentkörper an. Die Originaldatei wird nicht bearbeitet oder zurückgeschrieben.
+
+Öffne ein Dokument über AppDock Files oder gib im AppDock eine Datei-Adresse über „Open document…“ ein. In der Bibliothek lassen sich zuletzt geöffnete Dokumente erneut aufrufen.
+
+Der Text wird nach Absätzen auf Seiten verteilt. Mit den Schaltflächen wechselst du die Seite, passt die Schriftgröße an oder kehrst zur Bibliothek zurück.
+
+- Unterstützt .docx-Dateien; andere Dateiendungen werden abgewiesen.
+- Zeigt Absätze, Überschriften und einfache Listen an.
+- Übernimmt Zeilenumbrüche und Tabulatoren aus dem Dokumenttext.
+- Bietet fünf Schriftgrößen von 14 bis 23.
+- Speichert bis zu 30 zuletzt geöffnete Dokumente und merkt sich die Leseposition.
+- Begrenzt die Dateigröße auf 24 MiB, den Dokumentkörper auf 12 MiB und die Verarbeitung auf 6000 Absätze.

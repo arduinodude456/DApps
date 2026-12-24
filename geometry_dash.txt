@@ -1,0 +1,14 @@
+Geometry Dash ist ein Offline-Hindernisläufer für AppDock. Eine Spielfigur läuft automatisch durch eine zweidimensionale Strecke mit Stacheln, Blöcken und Trampolinen. Ziel ist es, Hindernissen durch Sprünge auszuweichen und das Streckenende zu erreichen.
+
+Tippen auf die Arena lässt die Figur springen; auf unterstützten Geräten können auch die Tasten Press oder Select dafür verwendet werden. Zum Starten dient Play. Während des Laufs wechselt dieselbe Schaltfläche zu Pause. Neustart setzt die Strecke zurück, Nächste Ebene wechselt die Auswahl.
+
+Der Editor öffnet sich über Editor. Dort wählst du ein Werkzeug, tippst in die Strecke, um Objekte zu setzen oder zu entfernen, und kannst die Ansicht sowie die Streckenlänge anpassen. Eigene Ebenen lassen sich benennen, speichern und spielen.
+
+- Vier integrierte Ebenen: Warm-up, Meadow, Steps und Classic.
+- Hindernisse sind Stacheln, Blöcke und Trampoline; Blöcke können im Editor erhöht werden.
+- Editor-Werkzeuge: Stachel, Block, Trampolin und Löschen.
+- Editor-Streckenlänge: 780 bis 7020 Einheiten, einstellbar in Schritten von 260.
+- Der Editor unterstützt bis zu 420 Objekte je Ebene und bis zu 12 eigene Ebenen.
+- Eigene Ebenen werden im KOReader-Datenverzeichnis unter appdock_geometry_dash/levels.lua gespeichert.
+- Spielfortschritt wird als Prozentwert angezeigt; bei Kollision endet der Lauf.
+- Bewegung wird im 0,05-Sekunden-Takt mit schnellem Bildschirm-Refresh aktualisiert.

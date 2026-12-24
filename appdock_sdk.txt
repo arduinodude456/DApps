@@ -1,0 +1,14 @@
+AppDock SDK dient zum Erstellen und Ausführen einfacher Python-DApps für AppDock. Projekte bestehen aus Python-Skripten, die ihre Oberfläche mit DockUI-Elementen wie Text, Schaltflächen und Eingabefeldern aufbauen.
+
+Im Editor lassen sich Skripte bearbeiten, speichern und starten. Die Oberfläche des Skripts erscheint im SDK; Eingaben und Schaltflächen lösen Ereignisse aus und können den gespeicherten Zustand der App ändern.
+
+Zum Ausführen wird eine Python-Laufzeit benötigt. Auf Android bietet das SDK eine Installation für 64-Bit-ARM; auf anderen unterstützten Geräten sucht es nach einer vorhandenen Python-3.12-Laufzeit. Ein optionaler KI-Assistent kann Fragen zum Code beantworten.
+
+- Projektname festlegen und Projekte als Python-Dateien im Arbeitsordner pydappmem verwalten.
+- Editor mit Syntaxhervorhebung, eigener Bildschirmtastatur, Zeilennummern und Cursorbedienung.
+- Bearbeitungsfunktionen: Rückgängig/Wiederholen, Suchen, Zeilennummernsprung, Einrücken und Kommentare umschalten.
+- DockUI stellt Label, Button und Input sowie Zustandsverwaltung für Ereignisse bereit.
+- Skripte direkt ausführen; Ausgaben und Fehler werden im SDK angezeigt.
+- Skripte als AppDock-DApp installieren und den Code anschließend im Editor weiterbearbeiten.
+- Optionaler KI-Chat kann Codevorschläge übernehmen; ein Pollinations-API-Schlüssel ist optional.
+- Ausführung in einer Sandbox mit Zeitbegrenzung und Beschränkungen für Prozesse, Dateien und den DChat-Server.

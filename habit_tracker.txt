@@ -1,0 +1,10 @@
+Habit Tracker zeigt eine einzelne tägliche Gewohnheit als kurzen Check-in an. Als Beispiel ist „Read for ten minutes“ fest eingetragen; der Untertitel lautet „One calm daily habit“. Die Oberfläche ist überwiegend weiß und verwendet schwarze sowie dunkelgraue Schrift.
+
+Tippen Sie auf die Schaltfläche am unteren Rand, um den heutigen Check-in abzuschließen. Danach zeigt die Schaltfläche „✓ Completed“ an und die angezeigte Serie wird beim ersten Abschluss um einen Tag erhöht.
+
+- Zeigt die Gewohnheit „Read for ten minutes“ an.
+- Bietet eine Schaltfläche zum Markieren des heutigen Check-ins.
+- Zeigt den Erledigt-Status als „✓ Completed“ an.
+- Zeigt die aktuelle Serie in Tagen an.
+- Erhöht die Serie beim ersten Tippen, solange der Check-in noch nicht erledigt ist.
+- Baut die Oberfläche nach dem Tippen neu auf.

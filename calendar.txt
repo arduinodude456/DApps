@@ -1,0 +1,12 @@
+Calendar ist ein lokaler Monatskalender zum Planen von Terminen. Er zeigt beim Öffnen den aktuellen Monat und wählt den heutigen Tag aus. Die Kalenderdaten werden dauerhaft im AppDock-Datenordner gespeichert; Netzwerk, Synchronisierung und Zugriff auf den Systemkalender sind nicht implementiert.
+
+Tippen Sie auf ein Datum, um dessen Termine anzuzeigen. Mit den Pfeilen blättern Sie monatsweise, über „Today“ kehren Sie zum heutigen Datum zurück. Monate lassen sich außerdem durch horizontales Wischen wechseln.
+
+Über „New event“ legen Sie einen Termin für den ausgewählten Tag an. Als Eingabe genügt ein Titel; optional kann eine Uhrzeit im Format „14:30 Titel“ vorangestellt werden. Tippen auf einen angezeigten Termin öffnet eine Rückfrage zum Entfernen.
+
+- Termine haben einen Titel, ein Datum und optional eine Uhrzeit; Notizen sind im Datenformat vorgesehen.
+- Die Eingabe eines Titels ist erforderlich; Titel sind auf 96 Bytes, Notizen auf 360 Bytes begrenzt.
+- Lokal werden höchstens 600 Termine gespeichert.
+- Wochen beginnen am Montag; der heutige Tag und die Auswahl sind im Monatsraster markiert.
+- Termine erscheinen im Raster als farbige, abgerundete Markierungen; pro Tag werden dort höchstens zwei angezeigt.
+- Die Oberfläche verwendet einen papierfarbenen Hintergrund (RGB 244,239,230), cremeweiße Karten (255,253,248), dunkelblaue Schrift (28,30,38) und korallenrote Akzente (232,84,58).

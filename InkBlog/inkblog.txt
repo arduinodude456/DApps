@@ -1,0 +1,12 @@
+InkBlog dient zum Lesen und Verfassen von Blogbeiträgen. Im Feed lassen sich Beiträge nach Neuheit oder Beliebtheit sortieren; außerdem gibt es eine Entdecken-Ansicht, Autorenblogs, Profile und Benachrichtigungen. Beiträge werden seitenweise angezeigt und können geöffnet, mit „Blots“ markiert und kommentiert werden.
+Zum Schreiben gibt es einen Editor mit Markdown-Eingabe und Formatierungshilfen. Entwürfe bleiben lokal gespeichert und können mit InkBlog synchronisiert oder veröffentlicht werden. Bilder lassen sich als PNG oder JPEG auswählen, mit Alternativtext versehen und hochladen. Netzwerkzugriffe erfolgen durch ausgelöste Aktionen.
+Die Anmeldung kann über das AppDock-TBS-Konto oder mit E-Mail-Adresse und Passwort erfolgen. Voraussetzung für Anmeldung, Synchronisierung und weitere Online-Funktionen ist eine Netzwerkverbindung; für die Texteingabe wird die AppDock-Tastatur benötigt.
+
+- Beiträge lesen, entdecken und nach Neuheit oder Beliebtheit sortieren
+- Beiträge verfassen, als lokalen Entwurf sichern, synchronisieren und veröffentlichen
+- Markdown für Überschriften, Hervorhebungen, Listen, Zitate, Code und Links eingeben
+- Bilder und Avatare auswählen und hochladen; Beiträge und Avatare werden lokal zwischengespeichert
+- Profile und Autorenblogs öffnen, Blogs abonnieren oder Autoren blockieren
+- Beiträge und Kommentare markieren, kommentieren, beantworten und melden
+- Benachrichtigungen anzeigen und zu Beiträgen wechseln
+- Serifenschrift, Buchseitenrahmen mit rautenförmigen Eckornamenten und Karten mit farbigem Seitenstreifen; Farben folgen der AppDock-Palette oder nutzen ersatzweise Papierbeige #F2E5C8, Kartenbeige #E7D4A9, Randbraun #B89A66, Tintenschwarz #2C2118 und Akzentbraun #8B5E34.

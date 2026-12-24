@@ -1,0 +1,9 @@
+Dieses AppDock-Widget zeigt eine analoge Uhr zusammen mit der Uhrzeit und dem Datum auf dem Startbildschirm an. Das Zifferblatt hat zwölf Stundenmarkierungen sowie Stunden- und Minutenzeiger.
+
+Die Anzeige wird beim Neuaufbau des AppDock-Startbildschirms aus der aktuellen Systemzeit erstellt. Sie wird nicht fortlaufend aktualisiert; eine Änderung der Uhrzeit erscheint daher erst nach einem erneuten Neuaufbau.
+
+- Analoge Anzeige mit Stunden- und Minutenzeiger
+- Digitale Uhrzeit im 24-Stunden-Format
+- Datum im Format mit abgekürztem Wochentag, Tag und abgekürztem Monat
+- Dunkelgraue Stundenmarkierungen und Zeiger sowie schwarze Mittelmarkierung
+- Widget-Größe und Abstände werden anhand der Bildschirmgröße skaliert

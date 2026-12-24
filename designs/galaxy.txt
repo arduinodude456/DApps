@@ -1,0 +1,12 @@
+Galaxy ist ein AppDock-Design mit dunklem Hintergrund und violett abgestimmten Bedienelementen. Es legt Farben für Hervorhebung, Hintergrund, Schaltflächen, Text und Dropdowns fest.
+
+Das Design verwendet den Schaltflächenstil 3d und eine kreisförmige Logoform. Als Hintergrundbild ist designs/wallpapers/galaxy.jpg eingetragen.
+
+- Hervorhebungsfarbe: #A98BFF
+- Hintergrundfarbe: #111126
+- Schaltflächenfarbe: #282653
+- Textfarbe: #F8F7FF
+- Dropdownfarbe: #181634
+- Schaltflächenstil: 3d
+- Logoform: circle
+- Hintergrundbild: designs/wallpapers/galaxy.jpg

@@ -1,0 +1,10 @@
+Mood Journal zeigt den für heute ausgewählten Gemütszustand an. Die Auswahl wird nur für die aktuelle Sitzung gespeichert.
+
+Tippen Sie auf eine der vier Schaltflächen Calm, Good, Tired oder Focused. Die Anzeige „Today“ wird anschließend mit der Auswahl aktualisiert.
+
+Die Oberfläche hat einen weißen Hintergrund, schwarze Überschriften und dunkelgrauen Untertiteltext. Die vier hellgrauen Schaltflächen sind abgerundet, ohne Rand und in zwei Spalten angeordnet.
+
+- Zeigt den aktuellen Sitzungswert unter „Today“ an.
+- Bietet die Auswahl Calm, Good, Tired und Focused.
+- Übernimmt eine Auswahl durch Tippen und aktualisiert die Oberfläche.
+- Speichert die Auswahl nur in der laufenden Sitzung.

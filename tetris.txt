@@ -1,0 +1,13 @@
+Tetris ist ein lokal gespieltes Fallblockspiel auf einem Spielfeld mit 10 Spalten und 20 Zeilen. Sie platzieren die sieben Formen I, O, T, S, Z, J und L, indem Sie sie bewegen, drehen oder direkt nach unten fallen lassen. Volle Reihen werden entfernt; Punkte, Reihen und Level werden angezeigt.
+
+Starten und pausieren Sie über Play beziehungsweise Pause. Restart setzt die Partie zurück. Während des Spiels fällt der Stein automatisch; die Anzeige wird mit 10 Bildern pro Sekunde aktualisiert. Beim Verlassen der Ansicht wird die Partie pausiert.
+
+Die Bedienung erfolgt über die Schaltflächen LEFT, ROTATE, DROP und RIGHT oder – sofern das Gerät die entsprechenden Tasten bereitstellt – über die Pfeiltasten. Ein Tippen auf das Spielfeld startet eine pausierte Partie. Die Farboption schaltet zwischen farbigen Steinen und Graustufen um.
+
+- Spielfeld mit 10 Spalten und 20 Zeilen; sieben klassische Steinformen mit Drehvarianten.
+- Reihenabbau mit Punkten: 100, 300, 500 oder 800 Punkte für ein bis vier Reihen, multipliziert mit dem Level.
+- Das Level steigt alle zehn entfernten Reihen; die Fallgeschwindigkeit nimmt mit höheren Levels zu.
+- Schnellabwurf vergibt zwei Punkte je nach unten bewegtem Feld.
+- Das Spielfeld ist weiß mit schwarzem Außenrand; Steine haben quadratische Felder mit kleinem Innenabstand.
+- Farbpalette der Steine: RGB 55/140/220, 235/190/45, 170/80/190, 75/175/105, 215/75/75, 70/185/185 und 225/125/55; bei Graustufenanzeige werden dunkle und helle Grautöne verwendet.
+- Hauptschaltflächen sind schwarz mit weißer Schrift, weitere hellgrau mit schwarzer Schrift; die Ecken sind abgerundet.

@@ -1,0 +1,14 @@
+PublicD ist ein öffentlicher Chatraum für AppDock. Die App nutzt dafür einen bestehenden DChat-DM-Server: Nachrichten werden als gemeinsame Raumbeiträge übertragen, Profile und Rollen separat synchronisiert.
+
+Zum Mitlesen und Schreiben ist eine zuvor in DChat angelegte lokale Identität erforderlich. Beim Öffnen lädt PublicD den Raum; über SYNC lässt sich der Abruf wiederholen. CFG öffnet die Einstellungen.
+
+Tippe auf das Nachrichtenfeld, um einen Entwurf zu bearbeiten, und wähle SEND zum Senden. Über + fügst du ein Bild oder einen Sticker hinzu; Nachrichten lassen sich antippen, um darauf zu antworten, Text zu kopieren oder ein Bild als Sticker zu speichern.
+
+- Öffentlicher Raum mit synchronisierten Profilen, Avataren und Rollenabzeichen
+- Nachrichten können mit Text, Bild oder Antwortvorschau erscheinen
+- Bildanhänge werden als PNG, JPEG, GIF oder WEBP bis 512 KB angenommen
+- Emoji-Auswahl mit mehreren Seiten; Entwürfe bleiben beim Bearbeiten erhalten
+- Eigene Rolle und Abzeichenfarbe sowie Avatar in CFG einstellbar
+- Administrationszugang zum Zuweisen von Rollen; Anmeldung per Zugangscode
+- Umschaltbare Themen INK und NEON mit unterschiedlichen Hintergrund-, Text- und Akzentfarben
+- Ältere Raumnachrichten per Wischgeste nach oben oder unten durchsehen

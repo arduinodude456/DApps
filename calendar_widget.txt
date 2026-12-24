@@ -1,0 +1,10 @@
+Das Calendar-Widget zeigt bevorstehende Termine aus dem lokalen Kalender-DApp-Speicher im AppDock an. Es liest die Termine beim Erstellen des Widgets ein; eine Bedienung innerhalb des Widgets ist nicht vorgesehen.
+
+Termine erscheinen mit Tag und Monat sowie Titel. Gibt es keine passenden Einträge, zeigt das Widget einen entsprechenden Hinweis.
+
+- Berücksichtigt Termine ab dem heutigen Datum.
+- Zeigt höchstens drei Termine, chronologisch nach Datum sortiert.
+- Bei gleichem Datum entscheidet die numerische Termin-ID über die Reihenfolge.
+- Kürzt Titel auf höchstens 96 Bytes und ignoriert leere Titel.
+- Verwendet den lokalen Speicher unter appdock_calendar/events.lua im App-Datenverzeichnis.
+- Zeigt bei fehlenden oder ungültigen Speicherdaten keine Termine an.

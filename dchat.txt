@@ -1,0 +1,13 @@
+DChat bietet einen öffentlichen, textbasierten Chatraum sowie private Nachrichten zwischen Geräten über einen Server. Ein Konto ist im Code nicht vorgesehen. Die Nachrichten werden über HTTPS übertragen; eine Ende-zu-Ende-Verschlüsselung und eine Kontowiederherstellung werden nicht angeboten.
+
+Im Chat lassen sich Nachrichten lesen und senden, Antworten als Text zitieren sowie Bilder und Sticker anhängen. Sticker können aus einer lokalen Sammlung oder in einem Online-Katalog ausgewählt werden. Animationen werden beim Öffnen heruntergeladen und mit höchstens 40 Einzelbildern in einer Palette aus Schwarz, Weiß, Rot, Grün und Blau wiedergegeben; nach drei Durchläufen pausieren sie und lassen sich erneut starten.
+
+Eine optionale Prüfung auf öffentliche Nachrichten kann einmal pro Minute im Hintergrund erfolgen. Sie ist standardmäßig deaktiviert und benötigt die ausdrückliche Berechtigung für Hintergrundbenachrichtigungen von AppDock. Ein lokales, undurchsichtiges Geräteschlüsselgeheimnis wird bei privaten Nachrichten in HTTPS-Anfragen verwendet; der Server speichert laut Code davon nur einen Einweg-Hash.
+
+- Öffentlicher Textchat und private Gerätenachrichten
+- Nachrichten senden, lesen und mit Textzitaten beantworten
+- Bilder und Sticker als Anhänge
+- Lokale Stickerbibliothek und Online-Katalog animierter Noto-Emoji-Sticker
+- Animationen mit bis zu 40 Bildern und drei Durchläufen
+- Optionale Hintergrundprüfung auf öffentliche Nachrichten im Minutenabstand
+- Keine Ende-zu-Ende-Verschlüsselung und keine Kontowiederherstellung

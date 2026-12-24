@@ -1,0 +1,11 @@
+NightLua dient zum Öffnen und Bearbeiten von Lua-Dateien, die in AppDock Files ausgewählt werden. Die Datei wird im AppDock-Bereich als hervorgehobene, schreibgeschützte Vorschau angezeigt.
+
+Tippen Sie auf Edit, um den Vollbild-Editor zu öffnen. Check prüft die Lua-Syntax; Reload lädt die ausgewählte Datei erneut. Beim Speichern wird die Syntax geprüft und die Datei sicher ersetzt.
+
+- Öffnet ausschließlich Dateien mit der Endung .lua.
+- Bearbeitet Dateien bis zu einer Größe von 512 KiB.
+- Zeigt Schlüsselwörter, Literale, Zahlen, Zeichenketten und Kommentare in der Vorschau unterschiedlich formatiert an.
+- Prüft die Syntax im Editor oder über Check und zeigt Fehler an.
+- Speichert nur bei gültiger Lua-Syntax und verwendet dafür eine temporäre Datei mit anschließendem Ersetzen.
+- Reset im Editor lädt den zuletzt gespeicherten Dateiinhalt erneut.
+- Reload liest die aktuell ausgewählte Datei erneut ein.
