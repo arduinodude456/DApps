@@ -4312,7 +4312,7 @@ function UI.forgetHeadset()
     info("Beim nächsten Aufnehmen wird neu gesucht. Kopfhörer dafür in den Kopplungsmodus bringen.")
 end
 
--- CVSD (64 kbit/s) -> 8 kHz 16 bit. factor gleicht die gemessene Datenrate aus.
+-- CVSD (64 kbit/s) -> 8 kHz 16 bit. factor korrigiert Abweichungen der gemessenen Datenrate.
 function UI.cvsdDecode(raw, factor)
     local bit = require("bit")
     local floor, byte, char = math.floor, string.byte, string.char
@@ -4452,7 +4452,8 @@ local function startRecording(state, context, device)
         if not rec.raw or #rec.raw < 2000 then return info(rec.error or "Die Aufnahme ist zu kurz oder leer.") end
         info("Nachricht wird gesendet …")
         UIManager:scheduleIn(0.5, function()
-            local factor = math.max(0.5, math.min(2, (rec.rate or 8000) / 8000))
+            local measuredRate = math.max(1000, rec.rate or 8000)
+            local factor = math.max(0.5, math.min(2, 8000 / measuredRate))
             local audio = UI.cvsdDecode(rec.raw, factor):sub(1, 30 * 16000)
             save(dataPath("dchat_aufnahme.cvsd"), rec.raw)
             save(dataPath("dchat_aufnahme.txt"), string.format("Bytes %d, Bytes/s %s\n", #rec.raw, tostring(rec.rate)))
