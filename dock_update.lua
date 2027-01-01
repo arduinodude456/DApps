@@ -57,7 +57,7 @@ local LOLLIPOP_REPOSITORY = "arduinodude456/lollipop"
 local LOLLIPOP_RELEASE_URL = "https://github.com/" .. LOLLIPOP_REPOSITORY .. "/releases.atom"
 local LOLLIPOP_ASSET = "KoboRoot.tgz"
 local MAX_METADATA_BYTES = 128 * 1024
--- The AppDock 10.0.0 package has 212 files. Keep explicit headroom while
+-- The AppDock 10.0.8 package has 214 files. Keep explicit headroom while
 -- preserving a strict upper bound against unexpected release trees.
 local MAX_FILE_BYTES = 512 * 1024
 local MAX_ASSET_BYTES = 6 * 1024 * 1024 -- boot video
@@ -132,6 +132,7 @@ local REQUIRED_FILES = {
     "appdock_help.lua",
     "appdock_homescreen.lua",
     "appdock_honeycomb.lua",
+    "appdock_inkdash.lua",
     "appdock_inkhelp.lua",
     "appdock_inkrecents.lua",
     "appdock_inksettings.lua",
@@ -152,6 +153,7 @@ local REQUIRED_FILES = {
     "appdock_notifications.lua",
     "appdock_order.lua",
     "appdock_pageslide.lua",
+    "appdock_pen.lua",
     "appdock_pet.lua",
     "appdock_petscene.lua",
     "appdock_pipe.lua",
@@ -346,6 +348,7 @@ local ALLOWED_SOURCE_FILES = {
     ["appdock_help.lua"] = true,
     ["appdock_homescreen.lua"] = true,
     ["appdock_honeycomb.lua"] = true,
+    ["appdock_inkdash.lua"] = true,
     ["appdock_inkhelp.lua"] = true,
     ["appdock_inkrecents.lua"] = true,
     ["appdock_inksettings.lua"] = true,
@@ -366,6 +369,7 @@ local ALLOWED_SOURCE_FILES = {
     ["appdock_notifications.lua"] = true,
     ["appdock_order.lua"] = true,
     ["appdock_pageslide.lua"] = true,
+    ["appdock_pen.lua"] = true,
     ["appdock_pet.lua"] = true,
     ["appdock_petscene.lua"] = true,
     ["appdock_pipe.lua"] = true,
@@ -452,6 +456,7 @@ local SOURCE_MIN_VERSION = {
     ["appdock_gamestats.lua"] = "10.0.0",
     ["appdock_grouppanel.lua"] = "10.0.0",
     ["appdock_honeycomb.lua"] = "10.0.0",
+    ["appdock_inkdash.lua"] = "10.0.7",
     ["appdock_inkhelp.lua"] = "10.0.0",
     ["appdock_inkrecents.lua"] = "10.0.0",
     ["appdock_inksettings.lua"] = "10.0.0",
@@ -462,6 +467,7 @@ local SOURCE_MIN_VERSION = {
     ["appdock_lowpower.lua"] = "10.0.0",
     ["appdock_music.lua"] = "10.0.0",
     ["appdock_pageslide.lua"] = "10.0.0",
+    ["appdock_pen.lua"] = "10.0.8",
     ["appdock_petscene.lua"] = "10.0.0",
     ["appdock_pipe.lua"] = "10.0.0",
     ["appdock_pluginhost.lua"] = "10.0.0",
@@ -2480,7 +2486,7 @@ end
 
 return {
     id = "dock_update",
-    version = "3.0.0",
+    version = "3.0.1",
     title = "DockUpdate",
     subtitle = "AppDock release updates",
     symbol = "U",

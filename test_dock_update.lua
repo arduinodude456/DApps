@@ -210,7 +210,7 @@ end
 
 local dock_update_path = os.getenv("DOCK_UPDATE_SOURCE") or "dock_update.lua"
 local app = dofile(dock_update_path)
-assert(app.id == "dock_update" and app.version == "2.4.0" and app.logo == "dockupdate", "DockUpdate must satisfy the Store DApp contract")
+assert(app.id == "dock_update" and app.version == "3.0.1" and app.logo == "dockupdate", "DockUpdate must satisfy the Store DApp contract")
 local function findAction(pane, title)
     for _, child in ipairs(pane) do
         if type(child) == "table" and child.title == title then return child end
@@ -233,7 +233,7 @@ local dock_update_source = assert(io.open(dock_update_path, "rb")):read("*a")
 local required_source_block = assert(dock_update_source:match("local REQUIRED_FILES = {(.-)\n}"))
 local required_count = 0
 for _ in required_source_block:gmatch('"[^\"]+"') do required_count = required_count + 1 end
-assert(required_count == 97, "DockUpdate must declare the complete current AppDock 9.12.0 file set")
+assert(required_count == 214, "DockUpdate must declare every file in the current AppDock 10.0.8 package")
 for _, asset in ipairs(png_assets) do
     assert(required_source_block:find('"' .. asset .. '"', 1, true), "Every current PNG asset must be required: " .. asset)
 end
@@ -255,10 +255,13 @@ assert(dock_update_source:find('["appdock_netsurf.lua"] = true', 1, true), "Dock
 assert(dock_update_source:find('["appdock_doom.lua"] = true', 1, true), "DockUpdate must allow the Doom module")
 assert(dock_update_source:find("and not included[path]", 1, true), "The updater must reject a release when a required module is not allowlisted")
 assert(dock_update_source:find("MAX_FILE_BYTES = 512 * 1024", 1, true), "DockUpdate must accept the current AppDock module size with a bounded per-file limit")
-assert(dock_update_source:find("MAX_RELEASE_FILES = 104", 1, true), "DockUpdate must accept the current bounded AppDock package")
+assert(dock_update_source:find("MAX_RELEASE_FILES = 224", 1, true), "DockUpdate must accept the current bounded AppDock package")
 assert(dock_update_source:find("total_bytes > MAX_TOTAL_BYTES", 1, true), "DockUpdate must enforce the cumulative download-size limit")
 assert(dock_update_source:find('["appdock_suggestions.db"] = true', 1, true), "DockUpdate must allow the suggestion database")
 assert(dock_update_source:find('["appdock_tbs_account.lua"] = true', 1, true), "DockUpdate must allow the TBS account client")
+assert(required_source_block:find('"appdock_inkdash.lua"', 1, true) and required_source_block:find('"appdock_pen.lua"', 1, true), "DockUpdate must require all modules introduced in AppDock 10.0.7 and 10.0.8")
+assert(dock_update_source:find('["appdock_inkdash.lua"] = true', 1, true) and dock_update_source:find('["appdock_pen.lua"] = true', 1, true), "DockUpdate must allowlist the new InkDash and Pen modules")
+assert(dock_update_source:find('["appdock_inkdash.lua"] = "10.0.7"', 1, true) and dock_update_source:find('["appdock_pen.lua"] = "10.0.8"', 1, true), "New modules must only be requested from the first version that contains them")
 for _, module in ipairs({ "appdock_sleepscreen.lua", "appdock_sleepscreen_catalog.lua", "appdock_sleepscreen_editor.lua", "appdock_sleepscreen_presets.lua", "appdock_sleepscreen_renderer.lua", "appdock_sleepscreen_store.lua", "appdock_sleepscreen_weather.lua", "appdock_bluetooth.lua", "appdock_transfer.lua", "appdock_youtube_shorts.lua", "appdock_keyboard.lua", "appdock_layout.lua", "appdock_motion.lua" }) do
     assert(required_source_block:find('"' .. module .. '"', 1, true), "DockUpdate must require the AppDock module " .. module)
     assert(dock_update_source:find('["' .. module .. '"] = true', 1, true), "DockUpdate must allow the AppDock module " .. module)
@@ -386,7 +389,7 @@ assert(saw_large_file_timeout, "The large appdock_dapps.lua request must use the
 assert(#log.requests == 2 + #required + 2 + #optional_sources + #png_assets + 1,
     "DockUpdate must fetch the Atom feed and only the fixed allowlisted release files")
 local catalog = assert(io.open("dapps.txt", "rb")):read("*a")
-assert(catalog:find("dock_update.lua | 2.4.0 | dockupdate", 1, true), "The DApps catalog must publish DockUpdate 2.4.0")
+assert(catalog:find("dock_update.lua | 3.0.1 | dockupdate", 1, true), "The DApps catalog must publish DockUpdate 3.0.1")
 for _, url in ipairs(log.requests) do
     assert(not url:find("api.github.com", 1, true), "DockUpdate must never use the rate-limited GitHub REST API")
     assert(not url:find("appdock_default.svg", 1, true), "DockUpdate must not request the optional default wallpaper")
