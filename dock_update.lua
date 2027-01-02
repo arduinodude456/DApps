@@ -57,7 +57,7 @@ local LOLLIPOP_REPOSITORY = "arduinodude456/lollipop"
 local LOLLIPOP_RELEASE_URL = "https://github.com/" .. LOLLIPOP_REPOSITORY .. "/releases.atom"
 local LOLLIPOP_ASSET = "KoboRoot.tgz"
 local MAX_METADATA_BYTES = 128 * 1024
--- The AppDock 10.0.9 shortcuts package has 216 files. Keep explicit headroom
+-- The AppDock 10.0.10 package has 216 files. Keep explicit headroom
 -- while preserving a strict upper bound against unexpected release trees.
 local MAX_FILE_BYTES = 512 * 1024
 local MAX_ASSET_BYTES = 6 * 1024 * 1024 -- boot video
@@ -479,8 +479,8 @@ local SOURCE_MIN_VERSION = {
     ["appdock_readstats.lua"] = "10.0.0",
     ["appdock_reddit.lua"] = "10.0.0",
     ["appdock_smooth.lua"] = "10.0.0",
-    ["appdock_shortcuts.lua"] = "10.0.9",
-    ["appdock_shortcuts_core.lua"] = "10.0.9",
+    ["appdock_shortcuts.lua"] = "10.0.10",
+    ["appdock_shortcuts_core.lua"] = "10.0.10",
     ["appdock_tabbar.lua"] = "10.0.0",
     ["appdock_vibe.lua"] = "10.0.0",
     ["appdock_volume.lua"] = "10.0.0",
@@ -2492,7 +2492,7 @@ end
 
 return {
     id = "dock_update",
-    version = "3.0.2",
+    version = "3.0.3",
     title = "DockUpdate",
     subtitle = "AppDock release updates",
     symbol = "U",
