@@ -1750,7 +1750,7 @@ end
 -- A stale DockUpdate has a stale file list and would install AppDock without its
 -- newer modules. Returns the catalog version when it is newer than this one.
 -- An unreachable catalog never blocks an update.
-local SELF_VERSION = "3.0.4"
+local SELF_VERSION = "3.0.5"
 local function newerDockUpdate()
     local body = fetch(DAPP_ROOT .. "dapps.txt", MAX_METADATA_BYTES, "text/plain")
     local listed = body and body:match("dock_update%.lua%s*|%s*([%d%.]+)")
@@ -2070,20 +2070,22 @@ local function confirmInstall(instance, context)
         showMessage(_("DockUpdate cannot compare the installed AppDock version safely."))
         return
     end
-    if relation ~= 1 then
-        showMessage(relation == 0 and _("AppDock is already up to date.") or _("The installed AppDock version is newer than this release."))
+    -- The same version may be installed again to repair missing or damaged files.
+    local reinstall = relation == 0
+    if relation == -1 then
+        showMessage(_("The installed AppDock version is newer than this release."))
         return
     end
     local entries, prepare_err = prepareRelease(state)
     if not entries then showMessage(prepare_err); return end
     local dialog
     dialog = ConfirmBox:new{
-        text = _("Install the trusted AppDock update now?\n\n")
+        text = (reinstall and _("Install this AppDock release again?\n\n") or _("Install the trusted AppDock update now?\n\n"))
             .. _("Installed: ") .. tostring(installed_version_or_err) .. "\n"
             .. _("Release: ") .. release.version .. "\n"
             .. _("Validated source files: ") .. #entries
             .. _("\n\nAppDock source files will be downloaded over HTTPS, syntax-checked, staged, then swapped atomically. The Gallery and DChat DApps are installed alongside, plus NetSurf (existing installations are never overwritten)."),
-        ok_text = _("Install update"),
+        ok_text = reinstall and _("Reinstall") or _("Install update"),
         ok_callback = function()
             closePopup(dialog)
             local installed_version = installed_version_or_err
@@ -2464,7 +2466,9 @@ local function buildPane(instance, context)
     end
 
     -- Buttons ---------------------------------------------------------------
-    local third = math.floor((inner_w - 2 * gap) / 3)
+    local extra_reinstall = relation == 0 and (offer_dapps or offer_doom or offer_netsurf or offer_lollipop)
+    local columns = extra_reinstall and 4 or 3
+    local third = math.floor((inner_w - (columns - 1) * gap) / columns)
     local primary_ready = relation == 1 or offer_dapps or offer_doom or offer_netsurf or offer_lollipop
     local install_title, install_subtitle, install_callback
     if relation == 1 then
@@ -2486,6 +2490,7 @@ local function buildPane(instance, context)
         install_callback = function() confirmLollipopInstall(instance, context) end
     else
         install_title, install_subtitle = _("Up to date"), _("Nothing to install")
+        if relation == 0 then install_title, install_subtitle = _("Reinstall"), _("AppDock ") .. latest end
         install_callback = function() confirmInstall(instance, context) end
     end
     local busy = state.updating == true
@@ -2503,6 +2508,9 @@ local function buildPane(instance, context)
     button(1, _("Check updates"), _("GitHub release"), function() checkForRelease(instance, context) end, false)
     button(2, _("Release Notes"), release and release.tag or _("Check first"), function() showNotes(instance, context) end, false)
     button(3, install_title, install_subtitle, install_callback, primary_ready)
+    if extra_reinstall then
+        button(4, _("Reinstall"), _("AppDock ") .. latest, function() confirmInstall(instance, context) end, false)
+    end
 
     return OverlapGroup:new{ dimen = Geom:new{ w = width, h = height }, allow_mirroring = false, unpack(elements) }
 end

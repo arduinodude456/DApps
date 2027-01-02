@@ -210,7 +210,7 @@ end
 
 local dock_update_path = os.getenv("DOCK_UPDATE_SOURCE") or "dock_update.lua"
 local app = dofile(dock_update_path)
-assert(app.id == "dock_update" and app.version == "3.0.4" and app.logo == "dockupdate", "DockUpdate must satisfy the Store DApp contract")
+assert(app.id == "dock_update" and app.version == "3.0.5" and app.logo == "dockupdate", "DockUpdate must satisfy the Store DApp contract")
 local function findAction(pane, title)
     for _, child in ipairs(pane) do
         if type(child) == "table" and child.title == title then return child end
@@ -392,7 +392,7 @@ assert(saw_large_file_timeout, "The large appdock_dapps.lua request must use the
 assert(#log.requests == 3 + #required + 2 + #optional_sources + #png_assets + 1,
     "DockUpdate must fetch the Atom feed and only the fixed allowlisted release files")
 local catalog = assert(io.open("dapps.txt", "rb")):read("*a")
-assert(catalog:find("dock_update.lua | 3.0.4 | dockupdate", 1, true), "The DApps catalog must publish DockUpdate 3.0.4")
+assert(catalog:find("dock_update.lua | 3.0.5 | dockupdate", 1, true), "The DApps catalog must publish DockUpdate 3.0.5")
 for _, url in ipairs(log.requests) do
     assert(not url:find("api.github.com", 1, true), "DockUpdate must never use the rate-limited GitHub REST API")
     assert(not url:find("appdock_default.svg", 1, true), "DockUpdate must not request the optional default wallpaper")
@@ -611,6 +611,20 @@ if stale_install then stale_install.callback() end
 assert(stale_instance.dock_update.newer_self == "9.0.0", "DockUpdate must notice it is outdated")
 assert(log.shown and not log.shown.ok_callback and log.shown.text:find("Update DockUpdate first", 1, true),
     "An outdated DockUpdate must not offer to install AppDock")
+
+-- The installed release can be installed again and repairs missing files.
+sources["dapps.txt"] = "dock_update.lua | 3.0.5 | dockupdate\n"
+context.manager.appdock.version = "9.13.0"
+packaged_sources["_meta.lua"] = "return { version = '9.13.0' }\n"
+os.remove(active .. "/appdock_prof.lua")
+log.shown = nil
+local again_instance = {}
+findAction(app.buildPane(again_instance, context), "Check updates").callback()
+local again = assert(findAction(app.buildPane(again_instance, context), "Reinstall"), "DockUpdate must offer to reinstall the same release")
+again.callback()
+assert(log.shown and log.shown.ok_callback, "Reinstalling must require confirmation")
+log.shown.ok_callback()
+assert(io.open(active .. "/appdock_prof.lua", "rb"), "Reinstalling must restore a missing module")
 
 os.execute("rm -rf " .. root)
 print("DockUpdate test: OK")
