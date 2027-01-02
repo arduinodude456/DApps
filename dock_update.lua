@@ -1747,6 +1747,20 @@ local function withProgress(state, context, total, work)
     return first, second
 end
 
+-- A stale DockUpdate has a stale file list and would install AppDock without its
+-- newer modules. Returns the catalog version when it is newer than this one.
+-- An unreachable catalog never blocks an update.
+local SELF_VERSION = "3.0.4"
+local function newerDockUpdate()
+    local body = fetch(DAPP_ROOT .. "dapps.txt", MAX_METADATA_BYTES, "text/plain")
+    local listed = body and body:match("dock_update%.lua%s*|%s*([%d%.]+)")
+    if listed and compareVersions(listed, SELF_VERSION) == 1 then return listed end
+end
+
+local function outdatedText(version)
+    return _("Update DockUpdate first (AppDock Store), then restart KOReader. Available: DockUpdate ") .. version
+end
+
 local function checkForRelease(instance, context)
     local state = stateFor(instance)
     state.error, state.files = nil, nil
@@ -1759,6 +1773,7 @@ local function checkForRelease(instance, context)
     local release, parse_err = releaseFromAtom(body)
     local lollipop_body = fetch(LOLLIPOP_RELEASE_URL, MAX_METADATA_BYTES, "application/atom+xml,text/xml;q=0.9")
     local lollipop_release = lollipop_body and releaseFromAtom(lollipop_body, "Lollipop") or nil
+    state.newer_self = newerDockUpdate()
     state.release, state.lollipop_release, state.error, state.checked = release, lollipop_release, parse_err, true
     requestRebuild(context)
 end
@@ -2049,6 +2064,7 @@ local function confirmInstall(instance, context)
     if not target then showMessage(installed_version_or_err); return end
     local release = state.release
     if not release then showMessage(_("Check for an AppDock release first.")); return end
+    if state.newer_self then showMessage(outdatedText(state.newer_self)); return end
     local relation = compareVersions(release.version, installed_version_or_err)
     if relation == nil then
         showMessage(_("DockUpdate cannot compare the installed AppDock version safely."))
@@ -2261,6 +2277,7 @@ local function buildPane(instance, context)
     local status
     if state.updating then status = _("Installing — please keep the reader awake.")
     elseif state.error then status = shorten(state.error, 170)
+    elseif state.newer_self then status = outdatedText(state.newer_self)
     elseif not state.checked then status = _("Check GitHub for the latest stable AppDock release.")
     elseif relation == 1 then status = _("A newer AppDock release is ready to install after confirmation.")
     elseif relation == 0 then status = _("This AppDock installation is up to date.")
@@ -2492,7 +2509,7 @@ end
 
 return {
     id = "dock_update",
-    version = "3.0.3",
+    version = SELF_VERSION,
     title = "DockUpdate",
     subtitle = "AppDock release updates",
     symbol = "U",

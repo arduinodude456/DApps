@@ -191,7 +191,7 @@ package.preload["ssl.https"] = function()
         if request.url:find("releases.atom", 1, true) then request.sink(feed)
         else
             local packaged = request.url:find("/appdock.koplugin/", 1, true) ~= nil
-            local name = request.url:match("/([^/]+%.lua)$") or request.url:match("/([^/]+%.png)$") or request.url:match("/([^/]+%.jpg)$") or request.url:match("/([^/]+%.svg)$") or request.url:match("/([^/]+%.db)$") or request.url:match("/([^/]+%.adf)$")
+            local name = request.url:match("/([^/]+%.lua)$") or request.url:match("/([^/]+%.png)$") or request.url:match("/([^/]+%.jpg)$") or request.url:match("/([^/]+%.svg)$") or request.url:match("/([^/]+%.db)$") or request.url:match("/([^/]+%.adf)$") or request.url:match("/([^/]+%.txt)$")
             local relative = request.url:match("/v[%d.]+/appdock%.koplugin/(.+)$")
             local source = packaged and packaged_sources[relative or name] or sources[name]
             assert(name and source, "unexpected source URL " .. request.url)
@@ -210,7 +210,7 @@ end
 
 local dock_update_path = os.getenv("DOCK_UPDATE_SOURCE") or "dock_update.lua"
 local app = dofile(dock_update_path)
-assert(app.id == "dock_update" and app.version == "3.0.3" and app.logo == "dockupdate", "DockUpdate must satisfy the Store DApp contract")
+assert(app.id == "dock_update" and app.version == "3.0.4" and app.logo == "dockupdate", "DockUpdate must satisfy the Store DApp contract")
 local function findAction(pane, title)
     for _, child in ipairs(pane) do
         if type(child) == "table" and child.title == title then return child end
@@ -389,10 +389,10 @@ end
 for _, timeout in ipairs(log.timeouts) do if timeout == 90 then saw_large_file_timeout = true end end
 assert(log.large_file_failure and retry_large_file_requests == 2, "A transient appdock_dapps.lua network failure must be retried successfully")
 assert(saw_large_file_timeout, "The large appdock_dapps.lua request must use the extended receive timeout")
-assert(#log.requests == 2 + #required + 2 + #optional_sources + #png_assets + 1,
+assert(#log.requests == 3 + #required + 2 + #optional_sources + #png_assets + 1,
     "DockUpdate must fetch the Atom feed and only the fixed allowlisted release files")
 local catalog = assert(io.open("dapps.txt", "rb")):read("*a")
-assert(catalog:find("dock_update.lua | 3.0.3 | dockupdate", 1, true), "The DApps catalog must publish DockUpdate 3.0.3")
+assert(catalog:find("dock_update.lua | 3.0.4 | dockupdate", 1, true), "The DApps catalog must publish DockUpdate 3.0.4")
 for _, url in ipairs(log.requests) do
     assert(not url:find("api.github.com", 1, true), "DockUpdate must never use the rate-limited GitHub REST API")
     assert(not url:find("appdock_default.svg", 1, true), "DockUpdate must not request the optional default wallpaper")
@@ -443,7 +443,7 @@ findAction(current_pane, "Install update").callback()
 assert(log.shown and log.shown.ok_callback, "Installing the current AppDock release must still require explicit confirmation")
 log.shown.ok_callback()
 assert(#required + #versioned_sources + #png_assets == 77, "The current AppDock 9.3.0 fixture must represent all 77 files in the live plugin tree")
-assert(#log.requests == 2 + #required + #versioned_sources + #png_assets, "DockUpdate must fetch every current plugin file exactly once")
+assert(#log.requests == 3 + #required + #versioned_sources + #png_assets, "DockUpdate must fetch every current plugin file exactly once")
 for _, name in ipairs(required) do
     local installed = assert(io.open(active .. "/" .. name, "rb")):read("*a")
     assert(installed == packaged_sources[name], "DockUpdate must install the complete current package file " .. name)
@@ -478,7 +478,7 @@ for _, url in ipairs(log.requests) do
     if url:find("appdock_health.lua", 1, true) then health_requests = health_requests + 1 end
 end
 assert(health_requests == 1, "AppDock 9.5.1 must fetch appdock_health.lua exactly once")
-assert(#log.requests == 2 + #required + #versioned_sources + #upcoming_sources + #png_assets,
+assert(#log.requests == 3 + #required + #versioned_sources + #upcoming_sources + #png_assets,
     "DockUpdate must fetch the complete bounded AppDock 9.5.1 package")
 
 -- AppDock 9.5.2 reuses the same allowlisted 78-file package while shipping a
@@ -497,7 +497,7 @@ assert(log.shown and log.shown.ok_callback, "AppDock 9.5.2 installation must req
 log.shown.ok_callback()
 local installed_host = assert(io.open(active .. "/appdock_dapps.lua", "rb")):read("*a")
 assert(#installed_host == 299656, "DockUpdate must accept and install the complete AppDock 9.5.2 DApp host")
-assert(#log.requests == 2 + #required + #versioned_sources + #upcoming_sources + #png_assets,
+assert(#log.requests == 3 + #required + #versioned_sources + #upcoming_sources + #png_assets,
     "DockUpdate must fetch every allowlisted AppDock 9.5.2 file")
 for _, path in ipairs({ "appdock_gradient.lua", "appdock_rotation.lua", "appdock_lockscreen_aurora.jpg" }) do
     for _, url in ipairs(log.requests) do assert(not url:find(path, 1, true), "AppDock 9.5.2 must not request a file first released in 9.6.0: " .. path) end
@@ -530,7 +530,7 @@ for _, asset in ipairs(jpeg_assets) do
 end
 local installed_96_host = assert(io.open(active .. "/appdock_dapps.lua", "rb")):read("*a")
 assert(#installed_96_host == 302372, "DockUpdate must accept and install the complete AppDock 9.6.0 DApp host")
-assert(#log.requests == 2 + #required + #versioned_sources + #upcoming_sources + #future_sources + #png_assets + #jpeg_assets,
+assert(#log.requests == 3 + #required + #versioned_sources + #upcoming_sources + #future_sources + #png_assets + #jpeg_assets,
     "DockUpdate must fetch every allowlisted AppDock 9.6.0 file exactly once")
 for _, path in ipairs(release_97_sources) do
     for _, url in ipairs(log.requests) do assert(not url:find(path, 1, true), "AppDock 9.6.0 must not request a file first released in 9.7.0: " .. path) end
@@ -564,7 +564,7 @@ for _, asset in ipairs(skin_assets) do
 end
 local installed_97_host = assert(io.open(active .. "/appdock_dapps.lua", "rb")):read("*a")
 assert(#installed_97_host == 307285, "DockUpdate must accept and install the complete AppDock 9.7.0 DApp host")
-assert(#log.requests == 2 + #required + #versioned_sources + #upcoming_sources + #future_sources
+assert(#log.requests == 3 + #required + #versioned_sources + #upcoming_sources + #future_sources
     + #release_97_sources + #png_assets + #jpeg_assets + #skin_assets,
     "DockUpdate must fetch every allowlisted AppDock 9.7.0 file exactly once")
 for _, path in ipairs({ "appdock_glassclock.lua", "appdock_dockai.lua", "appdock_dockai_proxy.lua", "appdock_prof.lua", "assets/logos/dockai.png" }) do
@@ -595,10 +595,22 @@ local installed_dockai_logo = assert(io.open(active .. "/assets/logos/dockai.png
 assert(installed_dockai_logo == png_signature, "DockUpdate must validate and install the DockAI logo")
 local installed_912_meta = assert(io.open(active .. "/_meta.lua", "rb")):read("*a")
 assert(installed_912_meta:find("9.12.0", 1, true), "DockUpdate must install the AppDock 9.12.0 metadata")
-assert(#log.requests == 2 + #required + #versioned_sources + #upcoming_sources + #future_sources
+assert(#log.requests == 3 + #required + #versioned_sources + #upcoming_sources + #future_sources
     + #release_97_sources + #release_99_sources + #release_910_sources + #release_911_sources
     + #release_912_sources + #png_assets + #release_910_assets + #jpeg_assets + #skin_assets,
     "DockUpdate must fetch the complete AppDock 9.12.0 file set exactly once")
+
+-- A newer DockUpdate in the catalog blocks the AppDock install.
+sources["dapps.txt"] = "dock_update.lua | 9.0.0 | dockupdate\n"
+feed = feed:gsub("9%.12%.0", "9.13.0")
+log.requests, log.shown = {}, nil
+local stale_instance = {}
+findAction(app.buildPane(stale_instance, context), "Check updates").callback()
+local stale_install = findAction(app.buildPane(stale_instance, context), "Install update")
+if stale_install then stale_install.callback() end
+assert(stale_instance.dock_update.newer_self == "9.0.0", "DockUpdate must notice it is outdated")
+assert(log.shown and not log.shown.ok_callback and log.shown.text:find("Update DockUpdate first", 1, true),
+    "An outdated DockUpdate must not offer to install AppDock")
 
 os.execute("rm -rf " .. root)
 print("DockUpdate test: OK")
